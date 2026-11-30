@@ -17,6 +17,7 @@ import useInterval from 'react-useinterval'
 import { differenceInMilliseconds, parseISO } from 'date-fns/esm'
 import { exportToLisudokuSolver } from 'src/utils/import'
 import { sendHbAlert } from '../HoneybadgerProvider'
+import { isAbortError } from 'src/utils/misc'
 
 const ARROWS = [ 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight' ]
 const dirRow = [ -1, 1, 0, 0 ]
@@ -223,8 +224,7 @@ export const useSolver = (solverType: SolverType): SolverHandle => {
     dispatch(requestSolution(solverType))
 
     const handleError = (error: unknown) => {
-      const aborted = error !== null && typeof error === 'object' && 'name' in error && error?.name === 'AbortError'
-      if (aborted) {
+      if (isAbortError(error)) {
         return
       }
 

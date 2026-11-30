@@ -2,6 +2,7 @@ import type { SudokuConstraints } from 'lisudoku-solver'
 import { SolverType } from 'src/types/wasm'
 import SolverWorker from 'src/workers/solver.worker?worker'
 import type { WorkerSolutionResponse } from './types'
+import { isAbortError } from 'src/utils/misc'
 
 const INIT_TIMEOUT = 4_000
 
@@ -18,6 +19,7 @@ export class SolverWorkerClient {
   private solverType: SolverType
   private worker: Worker | null = null
   private readyPromise!: Promise<void>
+  private readyReject: ((reason?: unknown) => void) | null = null
   private isReady: boolean = false
   private pendingRunHandlers: { resolve: (value: any) => void, reject: (reason?: any) => void } | null = null
 
@@ -29,7 +31,8 @@ export class SolverWorkerClient {
   private create() {
     let resolveReady: () => void
     this.isReady = false
-    this.readyPromise = new Promise((resolve) => {
+    this.readyPromise = new Promise((resolve, reject) => {
+      this.readyReject = reject;
       resolveReady = () => {
         this.isReady = true
         resolve()
@@ -65,6 +68,10 @@ export class SolverWorkerClient {
     try {
       await withTimeout(this.readyPromise, INIT_TIMEOUT)
     } catch (error) {
+      if (isAbortError(error)) {
+        // The promise did not time out, we rejected it because this run is outdated
+        throw error
+      }
       throw new Error(
         'Solver could not start. Try refreshing the page. Will investigate why this happened.',
         { cause: 'handshake' }
@@ -98,6 +105,8 @@ export class SolverWorkerClient {
     this.worker = null
     this.pendingRunHandlers?.reject(new DOMException('cancelled', 'AbortError'))
     this.pendingRunHandlers = null
+    this.readyReject?.(new DOMException('cancelled', 'AbortError'));
+    this.readyReject = null
   }
 
   terminated() {

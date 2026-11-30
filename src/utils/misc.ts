@@ -85,3 +85,7 @@ export const isHeadlessBrowser = () => (
 export const exhaustiveGuard = (_value: never): never => {
   throw new Error(`ERROR! Reached forbidden guard function with unexpected value: ${JSON.stringify(_value)}`);
 }
+
+export const isAbortError = (error: unknown): boolean => (
+  error !== null && typeof error === 'object' && 'name' in error && error?.name === 'AbortError'
+)
