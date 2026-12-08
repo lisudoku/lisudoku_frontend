@@ -78,7 +78,7 @@ const PuzzleBuilder = ({ admin }: { admin: boolean }) => {
   const runImport = useCallback(async (url: string): Promise<SudokuConstraints | void> => {
     const result = await importPuzzle(url)
     if (result.error !== undefined) {
-      await alert(result.error)
+      await alert(`${result.error}. You can retry importing from an image using the Import Image button.`)
       if (url.length > 0 && !admin) {
         sendHbAlert({
           name: 'Puzzle import error',
@@ -178,11 +178,10 @@ const PuzzleBuilder = ({ admin }: { admin: boolean }) => {
 
   const gridWrapperRef = useRef<HTMLDivElement>(null)
 
-  const handleImportImageSuccess = useCallback(async (gridString: string) => {
-    // TODO: Maybe don't send a HB alert? Leave in for now...
-    await runImport(gridString)
+  const handleImportImageSuccess = useCallback(async (constraints: SudokuConstraints) => {
+    dispatch(receivedPuzzle(constraints))
     setImportImageOpen(false)
-  }, [])
+  }, [dispatch])
 
   let grid: Grid | undefined = Array(gridSize).fill(null).map(() => Array(gridSize).fill(null))
   let usedMarks: CellMarks[][] | undefined

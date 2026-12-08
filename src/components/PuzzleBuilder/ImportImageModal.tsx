@@ -5,11 +5,12 @@ import Input from 'src/design_system/Input'
 import Typography from 'src/design_system/Typography'
 import { requestParseSudokuImage } from 'src/utils/apiService/vision'
 import { sendHbAlert } from '../HoneybadgerProvider'
+import type { SudokuConstraints } from 'lisudoku-solver'
 
 interface ImportImageModalProps {
   open: boolean
   onClose: () => void
-  onSuccess: (gridString: string) => void
+  onSuccess: (constraints: SudokuConstraints) => void
   isAdmin: boolean
 }
 
@@ -63,14 +64,14 @@ const ImportImageModal = ({ open, onClose, onSuccess }: ImportImageModalProps) =
       //   })
       // }
 
-      if (response.status !== 200) {
+      if (response.status !== 200 || body.error !== undefined) {
         const errorMessage = body.error ?? 'Something went wrong while processing the image. Please try again.'
         setError(errorMessage)
         return
       }
 
-      const gridString = body.grid
-      onSuccess(gridString)
+      const constraints = body.constraints
+      onSuccess(constraints)
     } catch (error) {
       setError('Something went wrong while processing the image. Please try again.')
       sendHbAlert(error instanceof Error ? error : String(error))
@@ -90,14 +91,14 @@ const ImportImageModal = ({ open, onClose, onSuccess }: ImportImageModalProps) =
         <DialogHeader className="text-primary">Import puzzle from image</DialogHeader>
         <DialogBody className="text-primary flex flex-col gap-3">
           <Typography variant="paragraph" className="mb-3">
-            Upload a classic sudoku screenshot or paste its URL.
+            Upload a Classic or Kropki Sudoku screenshot or paste its image URL.
           </Typography>
           <Input type="file" name="file_content" label="Image file" color="white" />
           <div className="w-full flex justify-center">
             - or -
           </div>
           <Input name="file_url" label="Image URL" color="white" />
-          <input type="hidden" name="only_given_digits" value="true" />
+          <input type="hidden" name="check_kropki" value="true" />
 
           {error !== undefined && (
             <div>
@@ -105,7 +106,7 @@ const ImportImageModal = ({ open, onClose, onSuccess }: ImportImageModalProps) =
                 Error: {error}
               </Typography>
               <Typography variant="paragraph" color="red">
-                Keep in mind that we expect Classic Sudoku puzzles and preferably screenshots.
+                Keep in mind that Classic or Kropki Sudoku screenshots are expected.
               </Typography>
             </div>
           )}

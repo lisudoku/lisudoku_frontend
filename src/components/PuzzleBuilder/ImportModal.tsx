@@ -76,8 +76,9 @@ const ImportModal = ({ open, onClose, onConfirm }: ImportModalProps) => {
           <Button
             type="submit"
             variant="filled"
+            disabled={isImporting}
           >
-            Import
+            {isImporting ? 'Importing...' : 'Import'}
           </Button>
         </DialogFooter>
       </form>
