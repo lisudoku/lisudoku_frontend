@@ -1,7 +1,7 @@
-import type { SudokuConstraints } from 'lisudoku-solver'
+import type { SudokuConstraints, TechniqueKind } from 'lisudoku-solver'
 import { SolverType } from 'src/types/wasm'
 import SolverWorker from 'src/workers/solver.worker?worker'
-import type { WorkerSolutionResponse } from './types'
+import type { WorkerSolverRequest, WorkerSolutionResponse } from './types'
 import { isAbortError } from 'src/utils/misc'
 
 const INIT_TIMEOUT = 4_000
@@ -60,7 +60,7 @@ export class SolverWorkerClient {
     this.worker = _worker
   }
 
-  async run(constraints: SudokuConstraints) {
+  async run(constraints: SudokuConstraints, activeTechniqueKinds?: TechniqueKind[]) {
     if (this.pendingRunHandlers !== null) {
       throw new Error(`Solver ${this.solverType} already running`)
     }
@@ -90,7 +90,8 @@ export class SolverWorkerClient {
       this.worker.postMessage({
         solverType: this.solverType,
         constraints,
-      })
+        activeTechniqueKinds,
+      } satisfies WorkerSolverRequest)
     }).finally(() => {
       this.pendingRunHandlers = null
     })

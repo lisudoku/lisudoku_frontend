@@ -4,6 +4,8 @@ import { SudokuDifficulty } from 'src/types/sudoku'
 import { responseSolved } from './puzzle'
 import { ThemeOption } from 'src/components/ThemeProvider'
 import { camelCaseKeys } from 'src/utils/json'
+import type { TechniqueKind } from 'lisudoku-solver'
+import { cloneDeep } from 'es-toolkit/compat'
 
 export type UserSettings = {
   showTimer: boolean
@@ -13,6 +15,7 @@ export type UserSettings = {
   voiceEnabled: boolean
   solutionDifficultyHeatmap: boolean
   showSplitInputModes: boolean
+  activeTechniqueKinds: Partial<Record<TechniqueKind, boolean>>
 }
 
 const DEFAULT_USER_SETTINGS: UserSettings = {
@@ -23,6 +26,7 @@ const DEFAULT_USER_SETTINGS: UserSettings = {
   voiceEnabled: false,
   solutionDifficultyHeatmap: false,
   showSplitInputModes: false,
+  activeTechniqueKinds: {},
 }
 
 type UserDataState = {
@@ -38,7 +42,7 @@ type UserDataState = {
 
 const handleSettingUpdate = (state: UserDataState, key: keyof UserSettings, value: boolean) => {
   if (state.settings === undefined) {
-    state.settings = DEFAULT_USER_SETTINGS
+    state.settings = cloneDeep(DEFAULT_USER_SETTINGS)
   }
   (state.settings[key] as any) = value
 }
@@ -94,6 +98,19 @@ export const userDataSlice = createSlice({
     updateShowSplitInputModes(state, action) {
       handleSettingUpdate(state, 'showSplitInputModes', action.payload)
     },
+    updateActiveTechniqueKinds(state, { payload: { techniqueKind, value } }: { payload: { techniqueKind: TechniqueKind, value: boolean }}) {
+      if (state.settings === undefined) {
+        state.settings = cloneDeep(DEFAULT_USER_SETTINGS)
+      }
+      state.settings.activeTechniqueKinds ??= {}
+      state.settings.activeTechniqueKinds[techniqueKind] = value
+    },
+    resetActiveTechniqueKinds(state) {
+      if (state.settings === undefined) {
+        state.settings = cloneDeep(DEFAULT_USER_SETTINGS)
+      }
+      state.settings.activeTechniqueKinds = {}
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(responseSolved, (state, action) => {
@@ -117,6 +134,7 @@ export const {
   loginSuccess, clearLoginData, updateDifficulty, receiveActiveCompetitions,
   updateShowTimer, updateCheckErrors, updateTheme, updateShowPeers, updateVoiceEnabled,
   updateSolutionDifficultyHeatmap, updateShowSplitInputModes,
+  updateActiveTechniqueKinds, resetActiveTechniqueKinds,
 } = userDataSlice.actions
 
 export default userDataSlice.reducer

@@ -129,16 +129,12 @@ const PuzzleBuilder = ({ admin }: { admin: boolean }) => {
   useEffect(() => {
     if (importData) {
       dispatch(initPuzzle({ setterMode: admin }))
-      runImport(importData).then((constraints) => {
-        if (constraints !== undefined) {
-          logicalSolver.run(constraints)
-        }
-      })
+      runImport(importData)
     } else {
       const gridSize = Number.parseInt(paramGridSize ?? '9')
       dispatch(initPuzzle({ gridSize, setterMode: admin }))
     }
-  }, [dispatch, paramGridSize, admin, importData, runImport, logicalSolver])
+  }, [dispatch, paramGridSize, admin, importData, runImport])
 
   const showSolutionDifficultyHeatmap = useSelector(state => state.userData.settings?.solutionDifficultyHeatmap ?? false)
   const setterMode = useSelector(state => state.builder.setterMode)

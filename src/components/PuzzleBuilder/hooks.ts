@@ -1,5 +1,5 @@
 // TODO: move to ./hooks
-import type { CellPosition, SudokuConstraints } from 'lisudoku-solver'
+import type { CellPosition, SudokuConstraints, TechniqueKind } from 'lisudoku-solver'
 import { inRange, isEmpty, last } from 'es-toolkit/compat'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSelector, useDispatch } from 'src/hooks'
@@ -18,6 +18,7 @@ import { differenceInMilliseconds, parseISO } from 'date-fns/esm'
 import { exportToLisudokuSolver } from 'src/utils/import'
 import { sendHbAlert } from '../HoneybadgerProvider'
 import { isAbortError } from 'src/utils/misc'
+import { ALL_TECHNIQUE_KINDS } from 'src/utils/wasm'
 
 const ARROWS = [ 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight' ]
 const dirRow = [ -1, 1, 0, 0 ]
@@ -178,7 +179,7 @@ export const useKeyboardHandler = (digitsActive = true) => {
 }
 
 export interface SolverHandle {
-  run: (constraints: SudokuConstraints | null) => void
+  run: (constraints: SudokuConstraints | null, activeTechniqueKinds?: TechniqueKind[]) => void
   stop: () => void
 }
 
@@ -216,7 +217,7 @@ export const useSolver = (solverType: SolverType): SolverHandle => {
 
   const dispatch = useDispatch()
 
-  const run = useCallback((constraints: SudokuConstraints | null) => {
+  const run = useCallback((constraints: SudokuConstraints | null, activeTechniqueKinds?: TechniqueKind[]) => {
     if (constraints === null) {
       return
     }
@@ -248,14 +249,14 @@ export const useSolver = (solverType: SolverType): SolverHandle => {
         error: errorMessage,
       } satisfies WorkerSolutionResponse))
       throw new Error(
-        `Error in ${solverType} solver with constraints ${exportToLisudokuSolver(constraints)}`,
+        `Error in ${solverType} solver with constraints ${exportToLisudokuSolver(constraints)} and techniques ${ALL_TECHNIQUE_KINDS.length === activeTechniqueKinds?.length ? '<ALL>' : activeTechniqueKinds?.join(',')}`,
         { cause: error },
       )
     }
 
     try {
       clientRef.current
-        ?.run(constraints)
+        ?.run(constraints, activeTechniqueKinds)
         .then(response => {
           dispatch(responseSolution(response))
         })

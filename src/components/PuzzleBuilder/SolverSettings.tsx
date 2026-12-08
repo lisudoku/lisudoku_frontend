@@ -1,9 +1,10 @@
-import { useCallback } from 'react'
 import { useDispatch, useSelector } from 'src/hooks'
-import { updateSolutionDifficultyHeatmap } from 'src/reducers/userData'
+import { resetActiveTechniqueKinds, updateActiveTechniqueKinds, updateSolutionDifficultyHeatmap } from 'src/reducers/userData'
 import Alert from 'src/design_system/Alert'
 import Switch from 'src/design_system/Switch'
 import Typography from 'src/design_system/Typography'
+import { TechniqueDisplay } from 'src/utils/constants'
+import { ALL_TECHNIQUE_KINDS } from 'src/utils/wasm'
 
 interface SolverSettingsProps {
   open: boolean
@@ -13,10 +14,7 @@ interface SolverSettingsProps {
 export const SolverSettings = ({ open, onClose }: SolverSettingsProps) => {
   const dispatch = useDispatch()
   const showSolutionDifficultyHeatmap = useSelector(state => state.userData.settings?.solutionDifficultyHeatmap)
-
-  const handleSwitchChange = useCallback((checked: boolean) => {
-    dispatch(updateSolutionDifficultyHeatmap(checked))
-  }, [dispatch])
+  const activeTechniqueKinds = useSelector(state => state.userData.settings?.activeTechniqueKinds)
 
   return (
     <Alert
@@ -27,11 +25,37 @@ export const SolverSettings = ({ open, onClose }: SolverSettingsProps) => {
       <Typography variant="h3" className="pb-2 text-primary">
         Solver settings
       </Typography>
-      <Switch
-        label="Show cell difficulty heatmap"
-        checked={showSolutionDifficultyHeatmap}
-        onChange={handleSwitchChange}
-      />
+      <div className="flex flex-col gap-3">
+        <Switch
+          label="Show cell difficulty heatmap"
+          checked={showSolutionDifficultyHeatmap}
+          onChange={(checked: boolean) => dispatch(updateSolutionDifficultyHeatmap(checked))}
+        />
+        <div>
+          <div className="flex gap-2 items-center">
+            <Typography variant="h6">Active Techniques</Typography>
+            {ALL_TECHNIQUE_KINDS.some(techniqueKind => activeTechniqueKinds?.[techniqueKind] === false) && (
+              <button
+                type="button"
+                className="text-xs cursor-pointer"
+                onClick={() => dispatch(resetActiveTechniqueKinds())}
+              >
+                (<u>Reset</u>)
+              </button>
+            )}
+          </div>
+          <div className="flex flex-col">
+            {ALL_TECHNIQUE_KINDS.map(techniqueKind => (
+              <Switch
+                key={techniqueKind}
+                label={TechniqueDisplay[techniqueKind]}
+                checked={activeTechniqueKinds?.[techniqueKind] ?? true}
+                onChange={(checked: boolean) => dispatch(updateActiveTechniqueKinds({ techniqueKind, value: checked }))}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
     </Alert>
   )
 }

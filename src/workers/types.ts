@@ -1,5 +1,11 @@
-import type { SudokuBruteSolveResult, SudokuLogicalSolveResult } from 'lisudoku-solver'
+import type { SudokuBruteSolveResult, SudokuConstraints, SudokuLogicalSolveResult, TechniqueKind } from 'lisudoku-solver'
 import { SolverType } from 'src/types/wasm'
+
+export interface WorkerSolverRequest {
+  constraints: SudokuConstraints
+  solverType: SolverType
+  activeTechniqueKinds?: TechniqueKind[]
+}
 
 export type WorkerSolutionResponse =
   | { solverType: SolverType.Brute, solution: SudokuBruteSolveResult, error?: never }

@@ -1,12 +1,16 @@
 import { forwardRef, useCallback } from 'react'
-import { Switch as MuiSwitch } from '@material-tailwind/react/components/Switch'
+import { Switch as MuiSwitch, type SwitchProps as MuiSwitchProps } from '@material-tailwind/react/components/Switch'
 import classNames from 'classnames'
 
 const EXTRA_CLASSES = 'outline-none checked:bg-highlight'
 const LABEL_CLASSES = 'text-primary'
 const CIRCLE_CLASSES = 'border-secondary peer-checked:border-primary'
 
-const Switch = forwardRef((props: any, ref) => {
+interface SwitchProps extends Omit<MuiSwitchProps, 'onChange'> {
+  onChange: (checked: boolean) => void
+}
+
+const Switch = forwardRef<HTMLInputElement, SwitchProps>((props: SwitchProps, ref) => {
   const onChange = props.onChange
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     onChange?.(e.target.checked)

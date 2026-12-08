@@ -1,12 +1,11 @@
 /* eslint-disable no-restricted-globals */
-import type { SudokuConstraints } from 'lisudoku-solver'
 import { SolverType } from 'src/types/wasm'
-import type { WorkerSolutionResponse } from './types'
+import type { WorkerSolverRequest, WorkerSolutionResponse } from './types'
 import { logicalSolve, bruteSolve } from 'src/utils/wasm'
 
-self.onmessage = function(e: { data: { constraints: SudokuConstraints; solverType: SolverType } }) {
-  const { constraints, solverType } = e.data
-  console.info('Running solver', solverType, constraints)
+self.onmessage = function(e: { data: WorkerSolverRequest }) {
+  const { constraints, solverType, activeTechniqueKinds } = e.data
+  console.info('Running solver', solverType, constraints, activeTechniqueKinds)
   try {
     let response: WorkerSolutionResponse
     if (solverType === SolverType.Brute) {
@@ -16,7 +15,7 @@ self.onmessage = function(e: { data: { constraints: SudokuConstraints; solverTyp
         solution,
       }
     } else {
-      const solution = logicalSolve(constraints)
+      const solution = logicalSolve(constraints, activeTechniqueKinds)
       response = {
         solverType,
         solution,

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { isEqual, throttle } from 'es-toolkit/compat'
 import { useDispatch, useSelector } from 'src/hooks'
 import { Link } from 'react-router-dom'
@@ -26,6 +26,7 @@ import { SolverSettings } from './SolverSettings'
 import { detectConstraints } from 'src/constraints/utils'
 import { useSlowSolverAlert, type SolverHandle } from './hooks'
 import { alert } from 'src/design_system/ConfirmationDialog'
+import { ALL_TECHNIQUE_KINDS } from 'src/utils/wasm'
 
 // TODO: consider a more general approach if it's an issue in other places too
 // Alert about running solver every 5 mins
@@ -54,7 +55,7 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
   const author = useSelector(state => state.builder.author)
   const manualChange = useSelector(state => state.builder.manualChange)
   const userIsAdmin = useSelector(state => state.userData.admin)
-
+  const activeTechniqueSettings = useSelector(state => state.userData.settings?.activeTechniqueKinds)
 
   const addPuzzleEnabled = (
     logicalSolverState.solution?.solutionType === 'Full' &&
@@ -77,6 +78,16 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
     bruteSolver.run(committedConstraints)
   }, [constraints, committedConstraints, bruteSolver, setterMode, manualChange, userIsAdmin])
 
+  const activeTechniqueKinds = useMemo(
+    () => ALL_TECHNIQUE_KINDS.filter(techniqueKind => activeTechniqueSettings?.[techniqueKind] ?? true),
+    [activeTechniqueSettings],
+  )
+
+  const activeTechniqueKindsDisplay = useMemo(
+    () => activeTechniqueKinds.length === ALL_TECHNIQUE_KINDS.length ? '<ALL>' : activeTechniqueKinds,
+    [activeTechniqueKinds],
+  )
+
   const handleLogicalSolverRun = useCallback(() => {
     if (!setterMode && committedConstraints && manualChange && !userIsAdmin) {
       sendHbAlertThrottled({
@@ -84,14 +95,15 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
         context: {
           url: exportToLisudokuSolver(committedConstraints),
           variant,
+          activeTechniqueKinds: activeTechniqueKindsDisplay,
         },
       })
     }
     if (!isEqual(constraints, committedConstraints)) {
       alert("There is a pending constraint that wasn't added yet. The solver does not take it into account.")
     }
-    logicalSolver.run(committedConstraints)
-  }, [constraints, committedConstraints, logicalSolver, setterMode, manualChange, userIsAdmin])
+    logicalSolver.run(committedConstraints, activeTechniqueKinds)
+  }, [constraints, committedConstraints, logicalSolver, activeTechniqueKinds, activeTechniqueKindsDisplay, setterMode, manualChange, userIsAdmin])
 
   const handleBruteSolverStop = useCallback(() => {
     bruteSolver.stop()
@@ -126,7 +138,7 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
   const handleAddPuzzleClick = useCallback(() => {
     dispatch(requestAddPuzzle())
     const puzzle: Puzzle = {
-      constraints: constraints!,
+      constraints: committedConstraints!,
       variant,
       difficulty,
       solution: bruteSolverState.solution!.solution,
@@ -143,12 +155,12 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
       console.error(e)
       dispatch(errorAddPuzzle())
     })
-  }, [dispatch, userToken, constraints, bruteSolverState, variant, difficulty, sourceCollectionId, author])
+  }, [dispatch, userToken, committedConstraints, bruteSolverState, variant, difficulty, sourceCollectionId, author])
 
   useEffect(() => {
     if (
       !setterMode &&
-      constraints &&
+      committedConstraints &&
       !userIsAdmin
     ) {
       const bruteSolution = bruteSolverState.solution
@@ -177,21 +189,22 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
           name: 'Solvers mismatch',
           message,
           context: {
-            url: exportToLisudokuSolver(constraints),
-            variant: detectConstraints(constraints).variant,
+            url: exportToLisudokuSolver(committedConstraints),
+            variant: detectConstraints(committedConstraints).variant,
+            activeTechniqueKinds: activeTechniqueKindsDisplay,
           },
         })
       }
     }
-  }, [bruteSolverState.solution, logicalSolverState.solution, variant, constraints, setterMode, userIsAdmin])
+  }, [bruteSolverState.solution, logicalSolverState.solution, variant, committedConstraints, activeTechniqueKindsDisplay, setterMode, userIsAdmin])
 
-  useSlowSolverAlert('logical', logicalSolverState.runStartedAt, 5_000, constraints)
-  useSlowSolverAlert('brute', bruteSolverState.runStartedAt, 10_000, constraints)
+  useSlowSolverAlert('logical', logicalSolverState.runStartedAt, 5_000, committedConstraints)
+  useSlowSolverAlert('brute', bruteSolverState.runStartedAt, 10_000, committedConstraints)
 
   const [showSolverSettings, setShowSolverSettings] = useState(false)
 
   return (
-    <div className="relative flex flex-col gap-2">
+    <div className="relative flex flex-col gap-2 h-full">
       <SolverSettings
         open={showSolverSettings}
         onClose={() => setShowSolverSettings(false)}

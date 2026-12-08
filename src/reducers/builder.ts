@@ -22,6 +22,7 @@ import { constraintDefinitions } from 'src/constraints/definitions'
 import { ArrowConstraintType, ConstraintEditorState } from 'src/constraints/editorState'
 import type { WorkerSolutionResponse } from 'src/workers/types'
 import { differenceInMilliseconds, formatISO, parseISO } from 'date-fns/esm'
+import { resetActiveTechniqueKinds, updateActiveTechniqueKinds } from './userData'
 
 type SolverStatus = 'running' | 'error' | 'ok'
 
@@ -71,10 +72,14 @@ const defaultDifficulty = (gridSize: number) => {
   }
 }
 
+const clearLogicalSolutionState = (state: BuilderState) => {
+  state.logicalSolverState = { status: 'ok' }
+}
+
 const handleConstraintChange = (state: BuilderState) => {
   state.variant = detectConstraints(state.committedConstraints).variant
   state.bruteSolverState = { status: 'ok' }
-  state.logicalSolverState = { status: 'ok' }
+  clearLogicalSolutionState(state)
   state.manualChange = true
 }
 
@@ -398,12 +403,20 @@ export const builderSlice = createSlice({
       state.bruteSolverState = { status: 'ok' }
     },
     clearLogicalSolution(state) {
-      state.logicalSolverState = { status: 'ok' }
+      clearLogicalSolutionState(state)
     },
     changeAuthor(state, action) {
       state.author = action.payload
     },
   },
+  extraReducers: (builder) => {
+    builder.addCase(updateActiveTechniqueKinds, (state) => {
+      clearLogicalSolutionState(state)
+    })
+    builder.addCase(resetActiveTechniqueKinds, (state) => {
+      clearLogicalSolutionState(state)
+    })
+  }
 })
 
 export const {
