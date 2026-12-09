@@ -1,11 +1,12 @@
 /* eslint-disable no-restricted-globals */
 import { SolverType } from 'src/types/wasm'
 import type { WorkerSolverRequest, WorkerSolutionResponse } from './types'
-import { logicalSolve, bruteSolve } from 'src/utils/wasm'
+import { logicalSolve, bruteSolve, ALL_TECHNIQUE_KINDS } from 'src/utils/wasm'
 
 self.onmessage = function(e: { data: WorkerSolverRequest }) {
   const { constraints, solverType, activeTechniqueKinds } = e.data
-  console.info('Running solver', solverType, constraints, activeTechniqueKinds)
+  const activeTechniqueKindsDisplay = activeTechniqueKinds?.length === ALL_TECHNIQUE_KINDS.length ? '<ALL>' : activeTechniqueKinds
+  console.info('Running solver', solverType, constraints, activeTechniqueKindsDisplay)
   try {
     let response: WorkerSolutionResponse
     if (solverType === SolverType.Brute) {
