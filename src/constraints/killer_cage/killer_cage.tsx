@@ -46,7 +46,8 @@ export const killerCageConstraint: ConstraintDefinition = {
       const sum = sumBy(killerCage.region, cell => (
         valuesGrid[cell.row][cell.col] ?? 0
       ))
-      if (sum > killerCage.sum) {
+      const cageFilled = killerCage.region.every(cell => valuesGrid[cell.row][cell.col] != null)
+      if (sum > killerCage.sum || cageFilled && sum !== killerCage.sum) {
         for (const cell of killerCage.region) {
           const value = valuesGrid[cell.row][cell.col]
           if (value !== null) {
