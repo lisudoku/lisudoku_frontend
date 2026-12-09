@@ -24,7 +24,7 @@ import { faGear } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { SolverSettings } from './SolverSettings'
 import { detectConstraints } from 'src/constraints/utils'
-import { useSlowSolverAlert, type SolverHandle } from './hooks'
+import { useSlowerLogicalSolverAlert, useSlowSolverAlert, type SolverHandle } from './hooks'
 import { alert } from 'src/design_system/ConfirmationDialog'
 import { ALL_TECHNIQUE_KINDS } from 'src/utils/wasm'
 
@@ -202,6 +202,7 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
 
   useSlowSolverAlert('logical', logicalSolverState.runStartedAt, 5_000, committedConstraints)
   useSlowSolverAlert('brute', bruteSolverState.runStartedAt, 10_000, committedConstraints)
+  useSlowerLogicalSolverAlert(logicalSolverState.durationMs, bruteSolverState.durationMs, committedConstraints)
 
   const [showSolverSettings, setShowSolverSettings] = useState(false)
 
