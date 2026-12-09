@@ -76,7 +76,9 @@ export const SudokuDifficultyDisplay: Record<SudokuDifficulty, string> = {
   [SudokuDifficulty.Hard9x9]: 'Hard 9x9',
 }
 
-export const SudokuDifficultyRank = mapValues(invert(values(SudokuDifficulty)), toInteger)
+export const SudokuDifficulties = values(SudokuDifficulty)
+
+export const SudokuDifficultyRank = mapValues(invert(SudokuDifficulties), toInteger)
 
 export const TechniqueDisplay: Record<TechniqueKind, string> = {
   HiddenSingle: 'Hidden Single',
