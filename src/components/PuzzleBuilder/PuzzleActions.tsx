@@ -66,6 +66,7 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
     if (!setterMode && committedConstraints && manualChange && !userIsAdmin) {
       sendHbAlertThrottled({
         name: 'Running brute solver',
+        message: variant,
         context: {
           url: exportToLisudokuSolver(committedConstraints),
           variant,
@@ -76,7 +77,7 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
       alert("There is a pending constraint that wasn't added yet. The solver does not take it into account.")
     }
     bruteSolver.run(committedConstraints)
-  }, [constraints, committedConstraints, bruteSolver, setterMode, manualChange, userIsAdmin])
+  }, [constraints, committedConstraints, variant, bruteSolver, setterMode, manualChange, userIsAdmin])
 
   const activeTechniqueKinds = useMemo(
     () => ALL_TECHNIQUE_KINDS.filter(techniqueKind => activeTechniqueSettings?.[techniqueKind] ?? true),
@@ -92,6 +93,7 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
     if (!setterMode && committedConstraints && manualChange && !userIsAdmin) {
       sendHbAlertThrottled({
         name: 'Running logical solver',
+        message: variant,
         context: {
           url: exportToLisudokuSolver(committedConstraints),
           variant,
@@ -103,7 +105,7 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
       alert("There is a pending constraint that wasn't added yet. The solver does not take it into account.")
     }
     logicalSolver.run(committedConstraints, activeTechniqueKinds)
-  }, [constraints, committedConstraints, logicalSolver, activeTechniqueKinds, activeTechniqueKindsDisplay, setterMode, manualChange, userIsAdmin])
+  }, [constraints, committedConstraints, variant, logicalSolver, activeTechniqueKinds, activeTechniqueKindsDisplay, setterMode, manualChange, userIsAdmin])
 
   const handleBruteSolverStop = useCallback(() => {
     bruteSolver.stop()

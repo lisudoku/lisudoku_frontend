@@ -19,6 +19,7 @@ import { exportToLisudokuSolver } from 'src/utils/import'
 import { sendHbAlert } from '../HoneybadgerProvider'
 import { isAbortError } from 'src/utils/misc'
 import { ALL_TECHNIQUE_KINDS } from 'src/utils/wasm'
+import { detectConstraints } from 'src/constraints/utils'
 
 const ARROWS = [ 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight' ]
 const dirRow = [ -1, 1, 0, 0 ]
@@ -308,10 +309,13 @@ export const useSlowSolverAlert = (
   useEffect(() => {
     if (constraints && elapsedTime > timeoutMs && !timeoutAlertRef.current) {
       timeoutAlertRef.current = true
+      const variant = detectConstraints(constraints).variant
       sendHbAlert({
         name: `Slow ${solverType} solver run`,
+        message: variant,
         context: {
           url: exportToLisudokuSolver(constraints),
+          variant,
         },
       })
     }
