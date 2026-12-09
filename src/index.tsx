@@ -30,8 +30,22 @@ root.render(
 // https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation
 // Only run this every 10 days
 const LS_KEY = 'lisudokuLastDownload'
-const lastDownloadStr = localStorage.getItem(LS_KEY)
+
+let lastDownloadStr: string | null = null
+try {
+  lastDownloadStr = localStorage.getItem(LS_KEY)
+} catch {
+  // localStorage may be unavailable (e.g. Safari with cookies disabled)
+}
+
 if (!lastDownloadStr || differenceInDays(new Date(), parseISO(lastDownloadStr)) >= 10) {
   axios.post('/puzzles/download')
-  localStorage.setItem(LS_KEY, new Date().toISOString())
+    .then(() => {
+      try {
+        localStorage.setItem(LS_KEY, new Date().toISOString())
+      } catch {
+        // localStorage may be unavailable (e.g. Safari with cookies disabled)
+      }
+    })
+    .catch(() => {})
 }
