@@ -28,9 +28,22 @@ export const ExportImageButton = ({ onClick, gridWrapperRef }: ExportImageButton
     // Use the timeout to wait for the dispatch
     setTimeout(async () => {
       if (gridWrapperRef.current) {
-        const canvas = await html2canvas(gridWrapperRef.current)
-        const imageData = canvas.toDataURL('image/png', 1.0)
-        downloadImage(imageData)
+        // Temporarily clone the grid wrapper, add padding, and render it off-screen
+        const clone = gridWrapperRef.current.cloneNode(true) as HTMLElement
+        clone.style.padding = '10px'
+        clone.style.position = 'fixed'
+        clone.style.left = '-99999px'
+        clone.style.top = '0'
+        document.body.appendChild(clone)
+
+        // Convert the DOM node into a canvas and download the image
+        try {
+          const canvas = await html2canvas(clone)
+          const imageData = canvas.toDataURL('image/png', 1.0)
+          downloadImage(imageData)
+        } finally {
+          clone.remove()
+        }
       }
     }, 1)
 
