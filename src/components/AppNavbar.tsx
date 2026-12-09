@@ -104,7 +104,10 @@ const AppNavbar = ({ admin }: { admin: boolean }) => {
   const userIsAdmin = useSelector(state => state.userData.admin)
 
   const navList = (
-    <ul className="flex flex-col gap-2 mb-2 mt-2 lg:mb-0 lg:mt-0 lg:flex-row lg:items-end lg:gap-6">
+    <ul
+      className="flex flex-col gap-2 mb-2 mt-2 lg:mb-0 lg:mt-0 lg:flex-row lg:items-end lg:gap-6"
+      data-hb-name="nav-list"
+    >
       {items.map(({ text, url, isNew }) => (
         <Typography
           as="li"
@@ -164,7 +167,10 @@ const AppNavbar = ({ admin }: { admin: boolean }) => {
   )
 
   const rightButtons = (
-    <ul className="flex flex-col lg:flex-row items-start lg:items-center gap-2 lg:gap-5 pb-2 lg:pb-0">
+    <ul
+      className="flex flex-col lg:flex-row items-start lg:items-center gap-2 lg:gap-5 pb-2 lg:pb-0"
+      data-hb-name="right-button"
+    >
       <Typography
         as="li"
         variant="small"
@@ -209,8 +215,12 @@ const AppNavbar = ({ admin }: { admin: boolean }) => {
   )
 
   return (
-    <Navbar ref={AppNavbarRef} className="h-13 rounded-none max-w-none py-1 px-4 lg:px-8 border-none uppercase bg-primary text-primary z-50">
-      <div className="h-full flex items-center justify-between">
+    <Navbar
+      ref={AppNavbarRef}
+      className="h-13 rounded-none max-w-none py-1 px-4 lg:px-8 border-none uppercase bg-primary text-primary z-50"
+      data-hb-name="navbar"
+    >
+      <div className="h-full flex items-center justify-between" data-hb-name="navbar-inner">
         <Typography
           variant="h3"
           className="mr-6 cursor-pointer font-normal lowercase whitespace-nowrap relative hover:text-primary-hover"

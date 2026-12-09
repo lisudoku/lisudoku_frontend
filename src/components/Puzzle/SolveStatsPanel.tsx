@@ -1,8 +1,8 @@
 import { isNil } from 'es-toolkit/compat'
 import { useSelector } from 'src/hooks'
 import Alert from '../../design_system/Alert'
-import Typography from 'src/design_system/Typography';
-import { formatTimer } from 'src/utils/sudoku';
+import Typography from 'src/design_system/Typography'
+import { formatTimer } from 'src/utils/sudoku'
 
 // https://leancrew.com/all-this/2020/06/ordinal-numerals-and-javascript/
 function ordinal(n: number) {
@@ -22,7 +22,7 @@ const SolveStatsPanel = () => {
       className="absolute h-full"
       open
     >
-      <div className="h-full flex flex-col justify-evenly px-1">
+      <div className="h-full flex flex-col justify-evenly px-1" data-hb-name="solve-stats">
         <Typography variant="paragraph" className="font-normal leading-normal">
           You are the <b>{ordinal(solveStats.count)}</b> person to solve this puzzle!
         </Typography>
