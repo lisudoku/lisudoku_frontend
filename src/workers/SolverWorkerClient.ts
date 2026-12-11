@@ -39,6 +39,11 @@ export class SolverWorkerClient {
       }
     })
 
+    // terminate() may reject this while no run() is awaiting it (e.g. mount/unmount
+    // during WASM init). Give it a handler so that case doesn't surface as an
+    // unhandled rejection; run() still awaits and handles the promise.
+    void this.readyPromise.catch(() => {})
+
     const _worker = new SolverWorker()
 
     // Wait for 'ready' message and then mark worker as initialized
@@ -106,7 +111,7 @@ export class SolverWorkerClient {
     this.worker = null
     this.pendingRunHandlers?.reject(new DOMException('cancelled', 'AbortError'))
     this.pendingRunHandlers = null
-    this.readyReject?.(new DOMException('cancelled', 'AbortError'));
+    this.readyReject?.(new DOMException('cancelled', 'AbortError'))
     this.readyReject = null
   }
 

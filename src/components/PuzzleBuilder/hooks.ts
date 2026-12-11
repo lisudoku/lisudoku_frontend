@@ -203,8 +203,13 @@ export const useSolver = (solverType: SolverType): SolverHandle => {
       : state.builder.logicalSolverState
     return solverState.runStartedAt
   })
+
+  const previousRunStartedAtRef = useRef(runStartedAt)
   useEffect(() => {
+    const wasRunning = previousRunStartedAtRef.current !== undefined
+    previousRunStartedAtRef.current = runStartedAt
     if (
+      wasRunning &&
       runStartedAt === undefined &&
       clientRef.current !== null &&
       !clientRef.current.terminated() &&
