@@ -23,7 +23,7 @@ export const getDurationShort = (date: string) => {
   if (duration.minutes) {
     str += `${duration.minutes}m`
   }
-  if (duration.seconds || str === '') {
+  if (duration.seconds && str === '') {
     str += `${duration.seconds}s`
   }
   return str

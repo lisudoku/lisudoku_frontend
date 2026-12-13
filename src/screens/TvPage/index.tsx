@@ -32,7 +32,7 @@ const TvPage = () => {
           </div>
           <div className="flex flex-wrap gap-4">
             {tvPuzzles.map(tvPuzzle => (
-              <div key={tvPuzzle.id}>
+              <div key={tvPuzzle.tvId}>
                 <TvPuzzleCard puzzle={tvPuzzle} />
               </div>
             ))}

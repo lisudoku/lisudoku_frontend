@@ -26,14 +26,18 @@ const TvPuzzleCardDescription = ({ puzzle }: { puzzle: TvPuzzle }) => {
       {puzzle.solved ? (
         <div>
           Solved!
-          <span className={classNames('ml-1 absolute', {
-            'animate-expand': differenceInSeconds(now, parseISO(puzzle.updatedAt)) < 10,
-          })}>
-            🎉
-          </span>
+          {differenceInSeconds(now, parseISO(puzzle.updatedAt)) < 20 ? (
+            <span className={classNames('ml-1 absolute', {
+              'animate-expand': differenceInSeconds(now, parseISO(puzzle.updatedAt)) < 10,
+            })}>
+              🎉
+            </span>
+          ) : (
+            <span className="text-secondary"> ({getDurationShort(puzzle.updatedAt)} ago)</span>
+          )}
         </div>
       ) : (
-        <div className="text-tertiary">
+        <div className="text-secondary">
           Updated {getDurationShort(puzzle.updatedAt)} ago
         </div>
       )}

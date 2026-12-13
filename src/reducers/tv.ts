@@ -4,7 +4,7 @@ import { CellMarks, Grid, SudokuDifficulty, SudokuVariant } from 'src/types/sudo
 import { camelCaseKeys } from 'src/utils/json'
 
 export type TvPuzzle = {
-  id: string
+  tvId: string
   puzzleId: string
   userId: string
   constraints: SudokuConstraints
@@ -48,13 +48,13 @@ export const tvSlice = createSlice({
 
       const tvPuzzle = camelCaseKeys(data)
       tvPuzzle.grid = grid
-      const { id, cellMarks, selectedCells, solved, updatedAt } = tvPuzzle
+      const { tvId, cellMarks, selectedCells, solved, updatedAt } = tvPuzzle
 
-      const existingPuzzle = state.tvPuzzles.find((puzzle: TvPuzzle) => puzzle.id === id)
+      const existingPuzzle = state.tvPuzzles.find((puzzle) => puzzle.tvId === tvId)
 
       if (existingPuzzle) {
         state.tvPuzzles = state.tvPuzzles.map(tvPuzzle => {
-          if (tvPuzzle.id === id) {
+          if (tvPuzzle.tvId === tvId) {
             return {
               ...tvPuzzle,
               grid,
@@ -78,7 +78,7 @@ export const tvSlice = createSlice({
     removePuzzles(state, action) {
       const ids = action.payload
       state.tvPuzzles = state.tvPuzzles.filter(tvPuzzle => {
-        return !ids.includes(tvPuzzle.id)
+        return !ids.includes(tvPuzzle.tvId)
       })
     },
     updateViewerCount(state, action) {
