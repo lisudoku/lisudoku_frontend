@@ -7,7 +7,7 @@ import { ExtendedPuzzle } from 'src/types'
 import { apiDeletePuzzle } from 'src/utils/apiService'
 import { getPuzzleRelativeUrl } from 'src/utils/misc'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCircleCheck } from '@fortawesome/free-solid-svg-icons'
+import { faCircleCheck, faTrophy } from '@fortawesome/free-solid-svg-icons'
 import { alert, confirm } from 'src/design_system/ConfirmationDialog'
 import { useSolvedPuzzleIds } from 'src/utils/solves'
 import { PuzzleCardIcons } from 'src/components/PuzzleCardIcons'
@@ -56,6 +56,11 @@ const PuzzleCard = ({ puzzle }: { puzzle: ExtendedPuzzle }) => {
         <button className="text-red-700" onClick={handleDelete}>
           Delete
         </button>
+        {puzzle.sourceCollectionName && (
+          <div>
+            <FontAwesomeIcon icon={faTrophy} color="gold" title={`From ${puzzle.sourceCollectionName}`} />
+          </div>
+        )}
         <div>
           {puzzle.solved && (
             <FontAwesomeIcon icon={faCircleCheck} size="sm" color="lightgreen" title="Solved by someone" />
