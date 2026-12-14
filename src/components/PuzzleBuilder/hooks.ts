@@ -331,14 +331,22 @@ export const useSlowerLogicalSolverAlert = (
   logicalDurationMs: number | undefined, bruteDurationMs: number | undefined, constraints: SudokuConstraints | null,
 ) => {
   useEffect(() => {
-    if (constraints && logicalDurationMs !== undefined && bruteDurationMs !== undefined && logicalDurationMs > bruteDurationMs) {
+    if (
+      constraints &&
+      logicalDurationMs !== undefined &&
+      bruteDurationMs !== undefined &&
+      bruteDurationMs > 1_000 &&
+      logicalDurationMs - bruteDurationMs > 700
+    ) {
       const variant = detectConstraints(constraints).variant
       sendHbAlert({
-        name: `Logical solver slower than brute force`,
+        name: 'Logical solver slower than brute force',
         message: variant,
         context: {
           url: exportToLisudokuSolver(constraints),
           variant,
+          logicalDurationMs,
+          bruteDurationMs,
         },
       })
     }
