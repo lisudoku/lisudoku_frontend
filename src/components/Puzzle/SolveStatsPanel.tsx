@@ -24,18 +24,11 @@ const SolveStatsPanel = () => {
     >
       <div className="h-full flex flex-col justify-evenly px-1" data-hb-name="solve-stats">
         <Typography variant="paragraph" className="font-normal leading-normal">
-          You are the <b>{ordinal(solveStats.count)}</b> person to solve this puzzle!
+          Your solve time was the <b>{ordinal(solveStats.rank)}</b> fastest out of <b>{solveStats.count}</b> total solves.
         </Typography>
-
-        <Typography variant="paragraph">
-          Puzzle median time: <b>{formatTimer(solveStats.median)}</b>
+        <Typography variant="paragraph" className="font-normal leading-normal">
+          The best time is <b>{formatTimer(solveStats.bestTime)}</b>.
         </Typography>
-
-        {solveStats.rank >= 50 && (
-          <Typography variant="paragraph">
-            You're in the <b>{ordinal(solveStats.rank)}</b> percentile.
-          </Typography>
-        )}
       </div>
     </Alert>
   )

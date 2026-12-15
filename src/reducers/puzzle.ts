@@ -43,9 +43,9 @@ type ControlsState = {
 }
 
 type SolveStats = {
-  median: number
   count: number
   rank: number
+  bestTime: number
 }
 
 type PuzzleState = {
@@ -296,7 +296,7 @@ export const puzzleSlice = createSlice({
     responseSolved(state, action) {
       markUpdate(state)
       state.solved = action.payload.solved
-      state.solveStats = action.payload.solveStats
+      state.solveStats = camelCaseKeys(action.payload.solveStats)
     },
     fetchNewPuzzle(state) {
       // This will trigger refetching the puzzle
