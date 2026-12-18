@@ -26,6 +26,9 @@ export const getDurationShort = (date: string) => {
   if (duration.seconds && str === '') {
     str += `${duration.seconds}s`
   }
+  if (str === '') {
+    str = '0s'
+  }
   return str
 }
 
