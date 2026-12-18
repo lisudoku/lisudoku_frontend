@@ -1,9 +1,8 @@
-import { ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import { isEmpty, sortBy } from 'es-toolkit/compat'
 import classNames from 'classnames'
-import { CellMarks, Grid } from 'src/types/sudoku'
-import { SudokuConstraints } from 'lisudoku-solver'
-import { CellErrors } from 'src/constraints/types'
+import type { CellMarks, Grid } from 'src/types/sudoku'
+import type { CellErrors } from 'src/constraints/types'
 
 const computeCenterMarksFontSize = (cellSize: number, markCount: number): number => {
   // markCount * fontWidth = cellSize - padding
@@ -48,7 +47,6 @@ const CellCenterMarksGraphics = ({ row, col, centerMarks, errors, cellSize }: Ce
 }
 
 interface CenterMarksGraphicsProps {
-  constraints: SudokuConstraints
   cellMarks?: CellMarks[][]
   grid?: Grid
   fixedNumbersGrid: Grid

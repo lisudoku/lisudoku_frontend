@@ -1,8 +1,12 @@
-import { CellPosition, FixedNumber } from 'lisudoku-solver';
-import { Puzzle, SudokuVariant } from './sudoku'
+import type { CellPosition, FixedNumber } from 'lisudoku-solver';
+import { type Puzzle, type ResolvedPuzzle, SudokuVariant } from './sudoku'
 
 export type ExtendedPuzzle = Puzzle & {
-  solved: boolean;
+  solved: boolean
+}
+
+export type ExtendedResolvedPuzzle = ResolvedPuzzle & {
+  solved: boolean
 }
 
 export enum TrainerTechnique {

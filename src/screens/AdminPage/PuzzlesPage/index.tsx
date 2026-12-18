@@ -9,7 +9,7 @@ import {
   SudokuDifficultyDisplay, SudokuDifficultyRank, SudokuVariantDisplay, SudokuVariantIcon, SudokuVariantRank,
 } from 'src/utils/constants'
 import { SudokuDifficulty, SudokuVariant } from 'src/types/sudoku'
-import { ExtendedPuzzle } from 'src/types'
+import type { ExtendedResolvedPuzzle } from 'src/types'
 import { VariantSelect } from 'src/components/VariantSelect'
 
 export const PuzzlesPage = () => {
@@ -27,7 +27,7 @@ export const PuzzlesPage = () => {
   }, [variant, dispatch, userToken])
 
   const puzzleGroups = useMemo(() => {
-    const sortedPuzzles = sortBy(puzzles, (puzzle: ExtendedPuzzle) => (
+    const sortedPuzzles = sortBy(puzzles, (puzzle: ExtendedResolvedPuzzle) => (
       SudokuVariantRank[puzzle.variant!] * 100 + SudokuDifficultyRank[puzzle.difficulty!]
     ))
     const groups = groupBy(sortedPuzzles, 'variant')

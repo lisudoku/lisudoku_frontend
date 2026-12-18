@@ -1,10 +1,10 @@
 import { Card, CardBody } from 'src/design_system/Card'
 import Typography from 'src/design_system/Typography'
 import { detectNormalizedConstraintPresentations } from 'src/constraints/utils'
-import type { SudokuConstraints } from 'lisudoku-solver'
 import type { ReactNode } from 'react'
+import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
-const computeRules = (constraints: SudokuConstraints): ReactNode[] => (
+const computeRules = (constraints: ResolvedSudokuConstraints): ReactNode[] => (
   [
     ...detectNormalizedConstraintPresentations(constraints)
       .filter(({ description }) => description !== null)
@@ -17,7 +17,7 @@ const computeRules = (constraints: SudokuConstraints): ReactNode[] => (
   ]
 )
 
-const SudokuRules = ({ constraints }: { constraints: SudokuConstraints }) => (
+const SudokuRules = ({ constraints }: { constraints: ResolvedSudokuConstraints }) => (
   <>
     <Card className="w-full">
       <CardBody>

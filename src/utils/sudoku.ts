@@ -1,9 +1,9 @@
-import { flatten, flattenDeep, isEmpty, isEqual, times, uniqWith } from 'es-toolkit/compat'
-import { CellMarks, Grid } from 'src/types/sudoku'
+import { flatten, flattenDeep, isEmpty, isEqual, omitBy, times, uniqWith } from 'es-toolkit/compat'
+import type { CellMarks, Grid, ResolvedSudokuConstraints } from 'src/types/sudoku'
 import { GRID_SIZES } from './constants'
-import { Area, CellPosition, FixedNumber, Region, SudokuConstraints } from 'lisudoku-solver'
+import type { Area, CellPosition, FixedNumber, Region, SudokuConstraints } from 'lisudoku-solver'
 import { constraintDefinitions } from 'src/constraints/definitions'
-import { CellErrors } from 'src/constraints/types'
+import type { CellErrors } from 'src/constraints/types'
 import { deduplicateErrorSets, getAreaConstraintType } from 'src/constraints/utils'
 
 export type CellMarkSets = {
@@ -43,7 +43,7 @@ export const ensureDefaultRegions = (gridSize: number): Region[] => {
   return defaultRegions
 }
 
-export const defaultConstraints = (gridSize: number): Required<SudokuConstraints> => ({
+export const defaultConstraints = (gridSize: number): Required<ResolvedSudokuConstraints> => ({
   gridSize,
   fixedNumbers: [],
   regions: ensureDefaultRegions(gridSize),
@@ -62,6 +62,11 @@ export const defaultConstraints = (gridSize: number): Required<SudokuConstraints
   topBottom: false,
   renbans: [],
   palindromes: [],
+})
+
+export const constraintsWithDefaults = (constraints: SudokuConstraints): ResolvedSudokuConstraints => ({
+  ...defaultConstraints(constraints.gridSize),
+  ...omitBy(constraints, value => value === undefined || value === null || Array.isArray(value) && value.length === 0),
 })
 
 export const regionGridToRegions = (gridSize: number, regionGrid: Grid): Region[] => {
@@ -187,7 +192,7 @@ export const isCellCompletelyEmpty = (cell: CellPosition, valuesGrid: Grid, cell
   return !value && isEmpty(currentCellMarks?.cornerMarks) && isEmpty(currentCellMarks?.centerMarks)
 }
 
-export const computeErrors = (checkErrors: boolean, constraints: SudokuConstraints, grid?: Grid, cellMarksGrid?: CellMarks[][]) => {
+export const computeErrors = (checkErrors: boolean, constraints: ResolvedSudokuConstraints, grid?: Grid, cellMarksGrid?: CellMarks[][]) => {
   const { gridSize, fixedNumbers } = constraints
   const errorsGrid: CellErrors[][] = Array(gridSize).fill(null).map(() => Array(gridSize))
   if (!checkErrors || !grid || !cellMarksGrid) {
@@ -235,7 +240,7 @@ export const getAllCells = (gridSize: number) => {
   return cells
 }
 
-export const getAreaCells = (area: Area, constraints: SudokuConstraints): CellPosition[] => {
+export const getAreaCells = (area: Area, constraints: ResolvedSudokuConstraints): CellPosition[] => {
   switch (area.type) {
   // Edge cases
   case 'Grid': return getAllCells(constraints.gridSize)
@@ -257,7 +262,7 @@ export const cellDisplay = (cell: CellPosition) => (
 )
 
 // Returns how to refer to given area in hints and solver steps.
-export const areaDisplay = (area: Area, constraints: SudokuConstraints): string => {
+export const areaDisplay = (area: Area, constraints: ResolvedSudokuConstraints): string => {
   switch (area.type) {
   // Edge cases
   case 'Grid': return 'the grid'
@@ -274,7 +279,7 @@ export const areaDisplay = (area: Area, constraints: SudokuConstraints): string 
   }}
 }
 
-export const getCellPeers = (constraints: SudokuConstraints, cell: CellPosition): CellPosition[] => (
+export const getCellPeers = (constraints: ResolvedSudokuConstraints, cell: CellPosition): CellPosition[] => (
   uniqWith(
     Object.values(constraintDefinitions)
       .filter(constraintDefinition => constraintDefinition.isActiveInConstraints({ constraints }))

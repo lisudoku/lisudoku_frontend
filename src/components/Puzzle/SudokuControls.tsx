@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowRotateLeft, faArrowRotateRight, faDeleteLeft, faEraser } from '@fortawesome/free-solid-svg-icons'
+import { faArrowRotateLeft, faArrowRotateRight, faDeleteLeft } from '@fortawesome/free-solid-svg-icons'
 import Button from '../../design_system/Button'
 import { useCallback } from 'react'
 import { useDispatch, useSelector } from 'src/hooks'
@@ -34,7 +34,8 @@ export const SudokuControls = ({ isSolvedLoading }: SudokuControlsProps) => {
 
   useKeyboardHandler(isSolvedLoading)
 
-  const handleReset = useCallback(async () => {
+  // @ts-expect-error: ignore unused param
+  const _handleReset = useCallback(async () => {
     setTimeout(() => dispatch(changePaused(true)), 1)
     if (await confirm('Are you sure you want to reset?')) {
       onReset()

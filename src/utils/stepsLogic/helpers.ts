@@ -1,8 +1,9 @@
-import type { InvalidStateReason, SudokuConstraints } from 'lisudoku-solver'
+import type { InvalidStateReason } from 'lisudoku-solver'
 import { exhaustiveGuard, pluralize } from '../misc'
 import { areaDisplay } from '../sudoku'
+import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
-export const computeInvalidStateReason = (reason: InvalidStateReason, constraints: SudokuConstraints) => {
+export const computeInvalidStateReason = (reason: InvalidStateReason, constraints: ResolvedSudokuConstraints) => {
   switch (reason.stateType) {
     case 'CellEmpty':
       return `${areaDisplay(reason.area, constraints)} is empty`

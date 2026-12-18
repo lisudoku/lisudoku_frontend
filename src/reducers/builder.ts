@@ -1,25 +1,25 @@
 import { createSlice } from '@reduxjs/toolkit'
 import {
   cloneDeep,
-  compact,
   differenceWith, isEmpty, isEqual,
   pull, pullAllWith, uniqWith, xorWith,
 } from 'es-toolkit/compat'
 import {
-  CellMarks, BooleanConstraintDataKey, ConstraintType,
+  type CellMarks, type BooleanConstraintDataKey, ConstraintType,
   SudokuDifficulty, SudokuVariant,
+  type ResolvedSudokuConstraints,
 } from 'src/types/sudoku'
 import { SolverType } from 'src/types/wasm'
 import { camelCaseKeys } from 'src/utils/json'
 import { assert } from 'src/utils/misc'
-import { defaultConstraints, regionsToRegionGrid } from 'src/utils/sudoku'
+import { constraintsWithDefaults, defaultConstraints, regionsToRegionGrid } from 'src/utils/sudoku'
 import { InputMode } from './puzzle'
 import type {
   CellPosition, FixedNumber, SudokuBruteSolveResult, SudokuConstraints, SudokuLogicalSolveResult,
 } from 'lisudoku-solver'
 import { detectConstraints } from 'src/constraints/utils'
 import { constraintDefinitions } from 'src/constraints/definitions'
-import { ArrowConstraintType, ConstraintEditorState } from 'src/constraints/editorState'
+import { ArrowConstraintType, type ConstraintEditorState } from 'src/constraints/editorState'
 import type { WorkerSolutionResponse } from 'src/workers/types'
 import { differenceInMilliseconds, formatISO, parseISO } from 'date-fns/esm'
 import { resetActiveTechniqueKinds, updateActiveTechniqueKinds } from './userData'
@@ -48,9 +48,9 @@ type BuilderState = {
   sourceCollectionId: string
   author: string
   // Stable and valid puzzle constraints
-  committedConstraints: SudokuConstraints | null
+  committedConstraints: ResolvedSudokuConstraints | null
   // Draft constraints with added in progress constraint
-  constraints: SudokuConstraints | null
+  constraints: ResolvedSudokuConstraints | null
   constraintEditorState: ConstraintEditorState
   variant: SudokuVariant
   difficulty: SudokuDifficulty
@@ -92,7 +92,7 @@ const clearEditorState = (state: BuilderState) => {
   if (state.constraintEditorState.type === ConstraintType.Regions && state.constraints !== null) {
     state.constraintEditorState.regionsGrid = regionsToRegionGrid(
       state.constraints.gridSize,
-      state.constraints.regions ?? [],
+      state.constraints.regions,
     )
   }
 }
@@ -142,12 +142,9 @@ export const builderSlice = createSlice({
       }
     },
     receivedPuzzle(state, action) {
-      const constraints: Partial<SudokuConstraints> = camelCaseKeys(action.payload)
-      const gridSize = constraints.gridSize!
-      state.committedConstraints = {
-        ...defaultConstraints(gridSize),
-        ...constraints,
-      }
+      const constraints: SudokuConstraints = camelCaseKeys(action.payload)
+      const gridSize = constraints.gridSize
+      state.committedConstraints = constraintsWithDefaults(constraints)
       state.constraints = cloneDeep(state.committedConstraints)
       state.difficulty = defaultDifficulty(gridSize)
       state.variant = detectConstraints(state.constraints).variant

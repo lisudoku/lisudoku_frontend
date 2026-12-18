@@ -22,9 +22,6 @@ export const extraRegionsConstraint: ConstraintDefinition = {
     if (area.type !== 'Region') {
       return []
     }
-    if (ctx.constraints.regions === undefined) {
-      throw Error('no regions in constraints')
-    }
     if (area.value < ctx.constraints.regions.length) {
       return []
     }

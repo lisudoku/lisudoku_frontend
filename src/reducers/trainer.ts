@@ -1,21 +1,21 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { CellPosition, SudokuConstraints } from 'lisudoku-solver'
+import type { CellPosition } from 'lisudoku-solver'
 import { isEqual } from 'es-toolkit/compat'
-import { TrainerPuzzle, TrainerTechnique } from 'src/types'
-import { Grid } from 'src/types/sudoku'
+import { type TrainerPuzzle, TrainerTechnique } from 'src/types'
+import type { Grid, ResolvedSudokuConstraints } from 'src/types/sudoku'
 import {
   ensureDefaultRegions, gridSizeFromString, gridStringToFixedNumbers, gridStringToGrid,
 } from 'src/utils/sudoku'
 
 interface ExtendedTrainerPuzzle extends TrainerPuzzle {
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
 }
 
 const parseTranerPuzzleData: (data: any) => ExtendedTrainerPuzzle = (data: any) => {
   const gridString = data.grid
   const gridSize = gridSizeFromString(gridString)
 
-  const constraints: SudokuConstraints = {
+  const constraints: ResolvedSudokuConstraints = {
     gridSize,
     regions: ensureDefaultRegions(gridSize),
     fixedNumbers: gridStringToFixedNumbers(gridString),

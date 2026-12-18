@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
-import { UserSolution } from 'src/types'
+import type { UserSolution } from 'src/types'
 import SudokuGrid from '../Puzzle/SudokuGrid'
 import { useCellSize } from 'src/utils/misc'
 import { useGridHistory } from './useGridHistory'
 import SolveSlider from './SolveSlider'
 import NavButtons from './NavButtons'
 import SolveStats from './SolveStats'
-import { SudokuConstraints } from 'lisudoku-solver'
+import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 interface SolveReplayProps {
   userSolution: UserSolution
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
 }
 
 const SolveReplay = ({ userSolution, constraints }: SolveReplayProps) => {

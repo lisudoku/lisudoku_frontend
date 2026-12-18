@@ -1,6 +1,6 @@
-import { CellPosition, KillerCage } from 'lisudoku-solver'
+import type { KillerCage } from 'lisudoku-solver'
 import type { ConstraintDefinition } from '../types'
-import { SVGProps } from 'react'
+import type { SVGProps } from 'react'
 import { times } from 'es-toolkit/compat'
 import { cellToString, getAdjacentPeers } from '../utils'
 

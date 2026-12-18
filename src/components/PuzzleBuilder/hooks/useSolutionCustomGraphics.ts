@@ -1,13 +1,14 @@
-import type { SolutionStep, SudokuConstraints } from 'lisudoku-solver'
+import type { SolutionStep } from 'lisudoku-solver'
 import { inRange } from 'es-toolkit/compat'
 import { useMemo } from 'react'
-import { CustomGraphicsAreaHighlight, CustomGraphicsItem } from 'src/components/Puzzle/SudokuGridGraphics/CustomGraphics/CustomGraphics'
+import type { CustomGraphicsAreaHighlight, CustomGraphicsItem } from 'src/components/Puzzle/SudokuGridGraphics/CustomGraphics/CustomGraphics'
 import { cellToCustomGraphicsItem } from 'src/components/Puzzle/SudokuGridGraphics/CustomGraphics/utils'
 import type { LogicalSolverState } from 'src/reducers/builder'
 import { ETechniqueDifficulty, TechniqueDifficulty } from 'src/utils/constants'
 import { isGridStep } from 'src/utils/solver'
 import { useStepCustomGraphics } from 'src/utils/stepsLogic/hooks'
 import { getAllCells, getAreaCells } from 'src/utils/sudoku'
+import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 const TechniqueDifficultyColor: Record<ETechniqueDifficulty, string> = {
   [ETechniqueDifficulty.Easy]: 'green',
@@ -21,7 +22,7 @@ export const useSolutionCustomGraphics = ({
   showSolutionDifficultyHeatmap,
 }: {
   logicalSolverState: LogicalSolverState,
-  constraints: SudokuConstraints | null,
+  constraints: ResolvedSudokuConstraints | null,
   showSolutionDifficultyHeatmap: boolean,
 }): CustomGraphicsItem[] => {
   let step: SolutionStep | undefined

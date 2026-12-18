@@ -27,6 +27,8 @@ import { detectConstraints } from 'src/constraints/utils'
 import { useSlowerLogicalSolverAlert, useSlowSolverAlert, type SolverHandle } from './hooks'
 import { alert } from 'src/design_system/ConfirmationDialog'
 import { ALL_TECHNIQUE_KINDS } from 'src/utils/wasm'
+// TODO: unify constraints logic between this repo and sudoku-formats
+import { normalizeConstraints } from 'sudoku-formats/dist/formats/lisudoku/utils'
 
 // TODO: consider a more general approach if it's an issue in other places too
 // Alert about running solver every 5 mins
@@ -140,7 +142,7 @@ export const PuzzleActions = ({ bruteSolver, logicalSolver, onInputFocus, onInpu
   const handleAddPuzzleClick = useCallback(() => {
     dispatch(requestAddPuzzle())
     const puzzle: Puzzle = {
-      constraints: committedConstraints!,
+      constraints: normalizeConstraints(committedConstraints!),
       variant,
       difficulty,
       solution: bruteSolverState.solution!.solution,

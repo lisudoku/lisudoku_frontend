@@ -1,7 +1,7 @@
-import { CellPosition, SudokuConstraints } from 'lisudoku-solver'
+import type { CellPosition } from 'lisudoku-solver'
 import { useCallback } from 'react'
 import LoadingSpinner from '../../design_system/LoadingSpinner'
-import { CellMarks, Grid } from 'src/types/sudoku'
+import type { CellMarks, Grid, ResolvedSudokuConstraints } from 'src/types/sudoku'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCirclePlay } from '@fortawesome/free-solid-svg-icons'
 import { useCellSize } from 'src/utils/misc'
@@ -53,7 +53,7 @@ SudokuGrid.defaultProps = {
 }
 
 export type SudokuGridProps = {
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
   grid?: Grid
   cellMarks?: CellMarks[][]
   selectedCells?: CellPosition[]

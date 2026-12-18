@@ -1,7 +1,8 @@
 import React, { CSSProperties } from 'react'
-import { Area, CellPosition, SudokuConstraints } from 'lisudoku-solver'
+import type { Area, CellPosition } from 'lisudoku-solver'
 import { HighlightedCell } from '../HighlightedCell'
 import { getAreaCells } from 'src/utils/sudoku'
+import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 export interface CustomGraphicsAreaHighlight {
   type: 'area-highlight'
@@ -25,7 +26,7 @@ export type CustomGraphicsItem =
 
 interface CustomGraphicsProps {
   cellSize: number
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
   items: CustomGraphicsItem[]
   defaultAreaColor: NonNullable<CustomGraphicsAreaHighlight['color']>
   defaultCellColor: NonNullable<CustomGraphicsAreaHighlight['color']>

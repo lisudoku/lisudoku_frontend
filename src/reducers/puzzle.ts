@@ -2,8 +2,8 @@ import { cloneDeep, differenceWith, inRange, isEmpty, isEqual, map, uniqWith, xo
 import { createSlice } from '@reduxjs/toolkit'
 import formatISO from 'date-fns/formatISO'
 import type { CellPosition, SudokuLogicalSolveResult } from 'lisudoku-solver'
-import { CellMarks, Grid, Puzzle } from 'src/types/sudoku'
-import { computeFixedNumbersGrid, defaultConstraints, getAllCells } from 'src/utils/sudoku'
+import type { CellMarks, Grid, Puzzle, ResolvedPuzzle } from 'src/types/sudoku'
+import { computeFixedNumbersGrid, constraintsWithDefaults, getAllCells } from 'src/utils/sudoku'
 import { camelCaseKeys } from 'src/utils/json'
 import { ActionType } from 'src/types'
 import { detectConstraints } from 'src/constraints/utils'
@@ -49,7 +49,7 @@ type SolveStats = {
 }
 
 type PuzzleState = {
-  data: Puzzle | null
+  data: ResolvedPuzzle | null
   grid: Grid | null
   cellMarks: CellMarks[][] | null
   solveTimer: number
@@ -171,14 +171,14 @@ export const puzzleSlice = createSlice({
     },
     receivedPuzzle(state, action) {
       const puzzleData: Puzzle = camelCaseKeys(action.payload)
-      puzzleData.constraints = {
-        ...defaultConstraints(puzzleData.constraints.gridSize),
-        ...puzzleData.constraints,
+      const resolvedPuzzleData: ResolvedPuzzle = {
+        ...puzzleData,
+        constraints: constraintsWithDefaults(puzzleData.constraints),
       }
-      if (puzzleData.variant === undefined) {
-        puzzleData.variant = detectConstraints(puzzleData.constraints).variant
+      if (resolvedPuzzleData.variant === undefined) {
+        resolvedPuzzleData.variant = detectConstraints(resolvedPuzzleData.constraints).variant
       }
-      state.data = puzzleData
+      state.data = resolvedPuzzleData
       state.solved = null
       state.solveStats = null
       state.solveTimer = 0
@@ -188,9 +188,9 @@ export const puzzleSlice = createSlice({
       state.controls.actionIndex = -1
       state.controls.lastHintTimer = null
       state.controls.paused = false
-      state.controls.inputMode = InputMode.Numbers;
+      state.controls.inputMode = InputMode.Numbers
 
-      const { gridSize, fixedNumbers } = puzzleData.constraints
+      const { gridSize, fixedNumbers } = resolvedPuzzleData.constraints
       const fixedNumbersGrid = computeFixedNumbersGrid(gridSize, fixedNumbers)
       state.grid = Array(gridSize).fill(null).map((_row, rowIndex) => Array(gridSize).fill(null).map((_col, colIndex) => (fixedNumbersGrid[rowIndex][colIndex])))
 

@@ -1,12 +1,11 @@
-import { Fragment, ReactElement } from 'react'
+import { Fragment, type ReactElement } from 'react'
 import { isEmpty, sortBy, uniq } from 'es-toolkit/compat'
 import classNames from 'classnames'
-import { CellMarks, Grid } from 'src/types/sudoku'
-import { CellMarkSets, getAllCells } from 'src/utils/sudoku'
-import { SudokuConstraints } from 'lisudoku-solver'
+import type { CellMarks, Grid } from 'src/types/sudoku'
+import { getAllCells } from 'src/utils/sudoku'
 import { CustomGraphicsCornerMarks } from './CustomGraphics/CustomGraphics'
 import { Theme } from 'src/components/ThemeProvider'
-import { CellErrors } from 'src/constraints/types'
+import type { CellErrors } from 'src/constraints/types'
 
 const CORNER_POSITIONS = [ 1, 3, 7, 9, 2, 8, 4, 6, 5 ]
 
@@ -81,8 +80,8 @@ const CellCornerMarksGraphics = ({
 }
 
 interface CornerMarksGraphicsProps {
-  constraints: SudokuConstraints
   cellMarks?: CellMarks[][]
+  gridSize: number
   grid?: Grid
   fixedNumbersGrid: Grid
   cellSize: number
@@ -93,13 +92,13 @@ interface CornerMarksGraphicsProps {
 }
 
 const CornerMarksGraphics = ({
-  cellSize, constraints, cellMarks, grid, fixedNumbersGrid, killerActive,
+  cellSize, gridSize, cellMarks, grid, fixedNumbersGrid, killerActive,
   errorGrid, customGraphics, theme,
 }: CornerMarksGraphicsProps) => {
   const marksFontSize = computeCornerMarksFontSize(cellSize)
 
   const cornerMarkElements: ReactElement[] = []
-  const emptyCells = getAllCells(constraints.gridSize)
+  const emptyCells = getAllCells(gridSize)
     .filter(({ row, col }) => !fixedNumbersGrid[row][col] && !grid?.[row][col])
   for (const { row, col } of emptyCells) {
     let cornerMarks = cellMarks?.[row][col].cornerMarks ?? []
@@ -118,7 +117,7 @@ const CornerMarksGraphics = ({
 
     cornerMarkElements.push(
       <CellCornerMarksGraphics
-        key={col + row * constraints.gridSize}
+        key={col + row * gridSize}
         row={row}
         col={col}
         cornerMarks={cornerMarks!}

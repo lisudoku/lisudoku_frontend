@@ -1,8 +1,8 @@
 import { Fragment } from 'react'
 import classNames from 'classnames'
-import { CellPosition, SudokuConstraints } from 'lisudoku-solver'
+import type { CellPosition } from 'lisudoku-solver'
 import { groupBy, isEmpty, partition, times } from 'es-toolkit/compat'
-import { CellMarks, ConstraintType, Grid } from 'src/types/sudoku'
+import { type CellMarks, ConstraintType, type Grid, type ResolvedSudokuConstraints } from 'src/types/sudoku'
 import { CornerMarksGraphics } from './SudokuGridGraphics/CornerMarksGraphics'
 import { useGridCellUiEventHandler } from './SudokuGridGraphics/utils'
 import { useErrorsGrid } from './hooks/useErrorsGrid'
@@ -108,7 +108,7 @@ const [graphicsConstraintsUnderGridlines, graphicsConstraintsAboveGridlines] = p
 )
 
 interface SudokuConstraintsGraphicsProps {
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
   cellMarks?: CellMarks[][]
   cellSize: number
   grid?: Grid
@@ -202,7 +202,7 @@ export const SudokuConstraintsGraphics = ({
 
       <CornerMarksGraphics
         cellSize={cellSize}
-        constraints={constraints}
+        gridSize={constraints.gridSize}
         cellMarks={cellMarks}
         grid={grid}
         fixedNumbersGrid={fixedNumbersGrid}
@@ -213,7 +213,6 @@ export const SudokuConstraintsGraphics = ({
       />
       <CenterMarksGraphics
         cellSize={cellSize}
-        constraints={constraints}
         cellMarks={cellMarks}
         grid={grid}
         fixedNumbersGrid={fixedNumbersGrid}

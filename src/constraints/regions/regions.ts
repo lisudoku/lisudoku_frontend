@@ -1,10 +1,10 @@
-import type { Area, CellPosition, Region, SudokuConstraints } from 'lisudoku-solver'
+import type { Area, CellPosition, Region } from 'lisudoku-solver'
 import type { ConstraintContext, ConstraintDefinition } from '../types'
 import { regionsGraphics } from './graphics'
 import { isEqual, times } from 'es-toolkit/compat'
 import { ensureDefaultRegions, regionGridToRegions } from 'src/utils/sudoku'
-import { SudokuVariant } from 'src/types/sudoku'
-import { getErrorsSetsInRegions, regionsCellPeers, UNKNOWN_VALIDATION_RESULT } from '../utils'
+import { type ResolvedSudokuConstraints, SudokuVariant } from 'src/types/sudoku'
+import { getErrorsSetsInRegions, regionsCellPeers } from '../utils'
 
 const getRowCells = (row: number, gridSize: number): CellPosition[] => (
   times(gridSize, col => ({ row, col }))
@@ -13,10 +13,10 @@ const getColCells = (col: number, gridSize: number): CellPosition[] => (
   times(gridSize, row => ({ row, col }))
 )
 
-const getRegions = (constraints: SudokuConstraints): Region[] => [
+const getRegions = (constraints: ResolvedSudokuConstraints): Region[] => [
   ...times(constraints.gridSize).map(row => getRowCells(row, constraints.gridSize)),
   ...times(constraints.gridSize).map(col => getColCells(col, constraints.gridSize)),
-  ...(constraints.regions ?? []),
+  ...constraints.regions,
 ]
 
 export const regionsConstraint: ConstraintDefinition = {
@@ -50,9 +50,6 @@ export const regionsConstraint: ConstraintDefinition = {
         col: area.value,
       }))
     } else if (area.type === 'Region') {
-      if (ctx.constraints.regions === undefined) {
-        throw Error('no regions in constraints')
-      }
       if (area.value >= ctx.constraints.regions.length) {
         return []
       }

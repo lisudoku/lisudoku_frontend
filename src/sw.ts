@@ -269,7 +269,7 @@ registerRoute(
   new NetworkFirst(),
 )
 
-self.addEventListener('install', (e) => {
+self.addEventListener('install', (_e) => {
   // console.log('Extra install steps')
 })
 

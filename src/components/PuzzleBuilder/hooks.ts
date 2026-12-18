@@ -3,7 +3,7 @@ import type { CellPosition, SudokuConstraints, TechniqueKind } from 'lisudoku-so
 import { inRange, isEmpty, last } from 'es-toolkit/compat'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSelector, useDispatch } from 'src/hooks'
-import { ConstraintType } from 'src/types/sudoku'
+import { ConstraintType, type ResolvedSudokuConstraints } from 'src/types/sudoku'
 import {
   changeSelectedCell, changeSelectedCellConstraint, changeSelectedCellCornerMarks,
   changeSelectedCellValue, deleteConstraint,
@@ -304,7 +304,7 @@ export const formatElapsedTime = (ms: number) => (
 )
 
 export const useSlowSolverAlert = (
-  solverType: 'logical' | 'brute', runStartedAt: string | undefined, timeoutMs: number, constraints: SudokuConstraints | null,
+  solverType: 'logical' | 'brute', runStartedAt: string | undefined, timeoutMs: number, constraints: ResolvedSudokuConstraints | null,
 ) => {
   const elapsedTime = useElapsedTime(runStartedAt)
   const timeoutAlertRef = useRef(false)
@@ -328,7 +328,7 @@ export const useSlowSolverAlert = (
 }
 
 export const useSlowerLogicalSolverAlert = (
-  logicalDurationMs: number | undefined, bruteDurationMs: number | undefined, constraints: SudokuConstraints | null,
+  logicalDurationMs: number | undefined, bruteDurationMs: number | undefined, constraints: ResolvedSudokuConstraints | null,
 ) => {
   useEffect(() => {
     if (

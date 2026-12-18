@@ -1,20 +1,21 @@
 import { useEffect, useRef } from 'react'
-import type { SolutionStep, SudokuConstraints, SudokuLogicalSolveResult } from 'lisudoku-solver'
+import type { SolutionStep, SudokuLogicalSolveResult } from 'lisudoku-solver'
 import { HintLevel } from 'src/reducers/puzzle'
 import { StepDescription } from './StepDescription'
 import { LogicalSolutionStep } from './LogicalSolutionStep'
 import type { LogicalSolverState } from 'src/reducers/builder'
 import { exhaustiveGuard } from 'src/utils/misc'
 import { computeInvalidStateReason } from 'src/utils/stepsLogic/helpers'
+import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 interface LogicalSolutionsStepsProps {
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
   solverState: LogicalSolverState
   onStepClick: (index: number) => void
   isDirty: boolean
 }
 
-const getFinalStepLabel = (solution: SudokuLogicalSolveResult, constraints: SudokuConstraints): string => {
+const getFinalStepLabel = (solution: SudokuLogicalSolveResult, constraints: ResolvedSudokuConstraints): string => {
   switch (solution.solutionType) {
     case 'Full':
       return 'Puzzle solved'

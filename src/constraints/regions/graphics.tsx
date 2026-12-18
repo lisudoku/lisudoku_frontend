@@ -3,7 +3,7 @@ import type { ConstraintDefinition } from '../types'
 import { Fragment } from 'react'
 
 export const regionsGraphics: ConstraintDefinition['graphics'] = ({ constraints, gridSize, cellSize }) => {
-  const regionGrid = regionsToRegionGrid(constraints.gridSize, constraints.regions ?? [])
+  const regionGrid = regionsToRegionGrid(constraints.gridSize, constraints.regions)
 
   return (
     <g className="regions stroke-cell-border-strong">

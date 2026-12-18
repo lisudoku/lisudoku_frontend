@@ -1,14 +1,15 @@
-import type { SolutionStep, SudokuConstraints, TechniqueKind } from 'lisudoku-solver'
+import type { SolutionStep, TechniqueKind } from 'lisudoku-solver'
 import { max, orderBy, toPairs } from 'es-toolkit/compat'
 import Typography from 'src/design_system/Typography'
 import { TechniqueDifficulty, TechniqueDifficultyDisplay } from 'src/utils/constants'
 import { LogicalSolutionSteps } from '../solver/LogicalSolutionSteps'
 import type { LogicalSolverState } from 'src/reducers/builder'
 import { SolutionPanelSpinner } from './SolutionPanelSpinner'
+import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 interface LogicalSolutionPanelContentProps {
   solverState: LogicalSolverState
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
   setterMode: boolean
   onStepChange: (index: number) => void
   isDirty: boolean

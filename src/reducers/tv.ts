@@ -1,13 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { CellPosition, SudokuConstraints } from 'lisudoku-solver'
-import { CellMarks, Grid, SudokuDifficulty, SudokuVariant } from 'src/types/sudoku'
+import type { CellPosition, SudokuConstraints } from 'lisudoku-solver'
+import { type CellMarks, type Grid, type ResolvedSudokuConstraints, SudokuDifficulty, SudokuVariant } from 'src/types/sudoku'
 import { camelCaseKeys } from 'src/utils/json'
+import { constraintsWithDefaults } from 'src/utils/sudoku'
 
 export type TvPuzzle = {
   tvId: string
   puzzleId: string
   userId: string
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
   variant: SudokuVariant
   difficulty: SudokuDifficulty
   grid: Grid
@@ -31,24 +32,31 @@ export const tvSlice = createSlice({
   } as TvState,
   reducers: {
     initPuzzles(state, action) {
-      const tvPuzzles = action.payload.tv_puzzles.map((tvPuzzle: any) => ({
-        ...camelCaseKeys(tvPuzzle),
-        // grid has to be handled separately because of jcc
-        grid: tvPuzzle.grid,
-        selectedCells: tvPuzzle.selected_cells ?? [], // smooth transition from previous data
-      }))
+      const tvPuzzles: TvPuzzle[] = action.payload.tv_puzzles.map((apiTvPuzzle: any): TvPuzzle => {
+        const tvPuzzle: Omit<TvPuzzle, 'constraints'> & { constraints: SudokuConstraints } = {
+          ...camelCaseKeys(apiTvPuzzle),
+          // grid has to be handled separately because of jcc
+          grid: apiTvPuzzle.grid,
+          selectedCells: apiTvPuzzle.selected_cells ?? [], // smooth transition from previous data
+        }
+        const resolvedTvPuzzle: TvPuzzle = {
+          ...tvPuzzle,
+          constraints: constraintsWithDefaults(tvPuzzle.constraints),
+        }
+        return resolvedTvPuzzle
+      })
       state.tvPuzzles = tvPuzzles
       state.viewerCount = action.payload.viewer_count
     },
     updatePuzzle(state, action) {
-      const data = action.payload
+      const apiTvPuzzle = action.payload
+      const tvPuzzle: Omit<TvPuzzle, 'constraints'> & { constraints: SudokuConstraints } = {
+        ...camelCaseKeys(apiTvPuzzle),
+        // Grid has to be handled separately
+        grid: apiTvPuzzle.grid,
+      }
 
-      // Grid has to be handled separately
-      const grid = data.grid
-
-      const tvPuzzle = camelCaseKeys(data)
-      tvPuzzle.grid = grid
-      const { tvId, cellMarks, selectedCells, solved, updatedAt } = tvPuzzle
+      const { tvId, grid, cellMarks, selectedCells, solved, updatedAt } = tvPuzzle
 
       const existingPuzzle = state.tvPuzzles.find((puzzle) => puzzle.tvId === tvId)
 
@@ -70,10 +78,15 @@ export const tvSlice = createSlice({
         return
       }
 
-      const { createdAt, constraints, variant, difficulty } = tvPuzzle
+      const resolvedTvPuzzle: TvPuzzle = {
+        ...tvPuzzle,
+        constraints: constraintsWithDefaults(tvPuzzle.constraints),
+      }
+
+      const { createdAt, constraints, variant, difficulty } = resolvedTvPuzzle
       console.assert(createdAt && constraints && variant && difficulty)
 
-      state.tvPuzzles.unshift(tvPuzzle)
+      state.tvPuzzles.unshift(resolvedTvPuzzle)
     },
     removePuzzles(state, action) {
       const ids = action.payload

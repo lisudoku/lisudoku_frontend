@@ -1,6 +1,5 @@
-import { useState, useEffect, useRef, useMemo } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams } from 'react-router-dom'
-import { compact } from 'es-toolkit/compat'
 import { useSelector, useDispatch } from 'src/hooks'
 import { parseISO, differenceInHours, differenceInSeconds } from 'date-fns/esm'
 import { AxiosError } from 'axios'
@@ -94,6 +93,10 @@ const PlayPage = () => {
       />
       {errorCode === 404 ? (
         <EmptyCategory variant={variant} difficulty={difficulty} />
+      ) : errorCode === 429 ? (
+        <ErrorPage>
+          Too many requests. Please try again later.
+        </ErrorPage>
       ) : errorCode ? (
         <ErrorPage />
       ) : (pageLoading || puzzleLoading || !puzzleData) ? (

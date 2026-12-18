@@ -1,9 +1,9 @@
-import { Area, CellPosition, Region, SudokuConstraints } from 'lisudoku-solver'
-import { CellMarks, ConstraintType, Grid, SudokuVariant } from 'src/types/sudoku'
+import type { Area, CellPosition, Region } from 'lisudoku-solver'
+import { type CellMarks, ConstraintType, type Grid, type ResolvedSudokuConstraints, SudokuVariant } from 'src/types/sudoku'
 import { compact, difference, findIndex, groupBy, isEqual, times, toPairs, uniq, uniqWith } from 'es-toolkit/compat'
 import { constraintDefinitions } from './definitions'
-import { CellErrorSet, ConstraintDefinition, ConstraintValidationResult } from './types'
-import { ConstraintEditorState } from './editorState'
+import type { CellErrorSet, ConstraintDefinition, ConstraintValidationResult } from './types'
+import type { ConstraintEditorState } from './editorState'
 import { diagonalsConstraint } from './diagonal/diagonals'
 import { exhaustiveGuard } from 'src/utils/misc'
 
@@ -14,7 +14,7 @@ export const UNKNOWN_VALIDATION_RESULT: ConstraintValidationResult = ({
 
 type ConstraintPresentation = Pick<ConstraintDefinition, 'icon' | 'description'>
 
-export const detectNormalizedConstraintPresentations = (constraints: SudokuConstraints): ConstraintPresentation[] => {
+export const detectNormalizedConstraintPresentations = (constraints: ResolvedSudokuConstraints): ConstraintPresentation[] => {
   const constraintTypes = detectConstraints(constraints).constraintTypes
 
   const hasDiagonals = constraintTypes.includes(ConstraintType.PrimaryDiagonal) &&
@@ -47,7 +47,7 @@ export const detectNormalizedConstraintPresentations = (constraints: SudokuConst
   return constraintPresentations
 }
 
-export const detectConstraintIcons = (constraints: SudokuConstraints) => (
+export const detectConstraintIcons = (constraints: ResolvedSudokuConstraints) => (
   detectNormalizedConstraintPresentations(constraints)
     .filter(({ icon }) => icon !== null)
     .map(
@@ -55,7 +55,7 @@ export const detectConstraintIcons = (constraints: SudokuConstraints) => (
     )
 )
 
-const getVariant = (constraintTypes: ConstraintType[], constraints: SudokuConstraints): SudokuVariant => {
+const getVariant = (constraintTypes: ConstraintType[], constraints: ResolvedSudokuConstraints): SudokuVariant => {
   const variants = uniq(
     constraintTypes
       .map(constraintType => constraintDefinitions[constraintType].variant({ constraints }))
@@ -77,7 +77,7 @@ export interface ConstraintsCheckResult {
 }
 
 // TODO: usually we either want type or just the variant; so maybe expose a function (constraints) => variant?
-export const detectConstraints = (constraints: SudokuConstraints | null): ConstraintsCheckResult => {
+export const detectConstraints = (constraints: ResolvedSudokuConstraints | null): ConstraintsCheckResult => {
   if (constraints === null) {
     return {
       variant: SudokuVariant.Classic,
@@ -306,7 +306,7 @@ export const assertExhaustiveConstraintOrder = (order: readonly ConstraintType[]
   }
 }
 
-export const getAreaConstraintType = (area: Area, constraints: SudokuConstraints): ConstraintType | null => {
+export const getAreaConstraintType = (area: Area, constraints: ResolvedSudokuConstraints): ConstraintType | null => {
   switch (area.type) {
   case 'Grid':
   case 'Adhoc':
@@ -316,9 +316,6 @@ export const getAreaConstraintType = (area: Area, constraints: SudokuConstraints
   case 'Row':
   case 'Column': return ConstraintType.Regions
   case 'Region':
-    if (constraints.regions === undefined) {
-      throw Error('no regions in constraints')
-    }
     if (area.value < constraints.regions.length) {
       return ConstraintType.Regions
     } else {

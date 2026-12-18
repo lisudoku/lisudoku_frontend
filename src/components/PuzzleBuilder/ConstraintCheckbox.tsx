@@ -1,18 +1,17 @@
-import { ChangeEvent, useCallback } from 'react'
+import { type ChangeEvent, useCallback } from 'react'
 import { useDispatch, useSelector } from 'src/hooks'
 import { changeConstraintValue } from 'src/reducers/builder'
 import Checkbox from 'src/design_system/Checkbox'
 import Tooltip from 'src/design_system/Tooltip'
-import type { BooleanConstraintDataKey, ConstraintType } from 'src/types/sudoku'
+import type { BooleanConstraintDataKey, ConstraintType, ResolvedSudokuConstraints } from 'src/types/sudoku'
 import { constraintDefinitions } from 'src/constraints/definitions'
 import type { ConstraintDataKey } from 'src/constraints/types'
-import type { SudokuConstraints } from 'lisudoku-solver'
 
 interface ConstraintCheckboxProps {
   id: ConstraintType
 }
 
-function keyIsBooleanConstraintDataKey(key: ConstraintDataKey, constraints: SudokuConstraints | null): key is BooleanConstraintDataKey {
+function keyIsBooleanConstraintDataKey(key: ConstraintDataKey, constraints: ResolvedSudokuConstraints | null): key is BooleanConstraintDataKey {
   return constraints !== null && typeof constraints[key] === 'boolean'
 }
 

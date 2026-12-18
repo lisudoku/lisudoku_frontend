@@ -8,8 +8,8 @@ import CopyToClipboard from '../CopyToClipboard'
 import { buildLisudokuPuzzleUrl, buildLisudokuSolverUrl } from 'src/utils/import'
 import { sendHbAlert } from '../HoneybadgerProvider'
 import { isGridString } from 'src/utils/sudoku'
-import { SudokuConstraints } from 'lisudoku-solver'
 import { detectConstraints } from 'src/constraints/utils'
+import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 interface CopiableInputProps {
   url?: string
@@ -36,7 +36,7 @@ const CopiableInput = ({ url, onCopy }: CopiableInputProps) => (
 interface ExportModalProps {
   open: boolean
   onClose: () => void
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
   isAdminPage: boolean
 }
 

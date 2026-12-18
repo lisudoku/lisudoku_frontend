@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { SudokuConstraints } from 'lisudoku-solver'
 import { useDispatch } from 'src/hooks'
 import { changeLogicalSolutionStepIndex, LogicalSolverState } from 'src/reducers/builder'
 import { Slider } from 'src/design_system/Slider'
@@ -8,10 +7,11 @@ import { faBackwardStep, faForwardStep } from '@fortawesome/free-solid-svg-icons
 import { LogicalSolutionPanelContent } from './LogicalSolutionPanelContent'
 import SolutionPanel from './SolutionPanel'
 import { SolutionPanelActionPanel } from './SolutionPanelActionPanel'
+import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 interface LogicalSolutionPanelProps {
   solverState: LogicalSolverState
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
   setterMode: boolean
   onRun: () => void
   onStop: () => void

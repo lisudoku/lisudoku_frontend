@@ -5,6 +5,7 @@ import './index.css'
 import App from './App'
 import { parseISO, differenceInDays } from 'date-fns/esm'
 import { registerSW } from 'virtual:pwa-register'
+import { sendHbAlert } from './components/HoneybadgerProvider'
 
 if (import.meta.env.PROD) {
   console.log('lisudoku is open source! https://github.com/orgs/lisudoku/repositories')
@@ -47,5 +48,7 @@ if (!lastDownloadStr || differenceInDays(new Date(), parseISO(lastDownloadStr)) 
         // localStorage may be unavailable (e.g. Safari with cookies disabled)
       }
     })
-    .catch(() => {})
+    .catch(() => {
+      sendHbAlert({ name: 'Puzzle download failed' })
+    })
 }

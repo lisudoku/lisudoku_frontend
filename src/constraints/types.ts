@@ -1,10 +1,10 @@
-import type { Area, CellPosition, SudokuConstraints } from 'lisudoku-solver'
+import type { Area, CellPosition } from 'lisudoku-solver'
 import type { ReactNode } from 'react'
-import { CellMarks, Grid, SudokuVariant } from 'src/types/sudoku'
+import { type CellMarks, type Grid, type ResolvedSudokuConstraints, SudokuVariant } from 'src/types/sudoku'
 import { ConstraintEditorState } from './editorState'
 
 export interface ConstraintContext {
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
 }
 
 interface ConstraintWithCellContext extends ConstraintContext {
@@ -58,10 +58,10 @@ export interface ConstraintValidationResult {
 
 export interface ConstraintPreparationResult {
   newEditorState?: ConstraintEditorState
-  newConstraints?: SudokuConstraints
+  newConstraints?: ResolvedSudokuConstraints
 }
 
-export type ConstraintDataKey = NonNullable<keyof SudokuConstraints>
+export type ConstraintDataKey = NonNullable<keyof ResolvedSudokuConstraints>
 
 export interface ConstraintDefinition {
   // Icon used in rules list, puzzle card, variant
@@ -72,7 +72,7 @@ export interface ConstraintDefinition {
   description: ((ctx: ConstraintContext) => string) | null
   // True if constraint is just a flag
   isGlobal: boolean
-  // Key in SudokuConstraints for the current constraint
+  // Key in ResolvedSudokuConstraints for the current constraint
   dataKey: ConstraintDataKey
   // True if constraint is truthy in passed constraints
   isActiveInConstraints: (ctx: ConstraintContext) => boolean

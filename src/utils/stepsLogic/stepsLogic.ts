@@ -1,4 +1,4 @@
-import type { Area, CellPosition, SolutionStep, SudokuConstraints, TechniqueKind } from 'lisudoku-solver'
+import type { Area, CellPosition, SolutionStep, TechniqueKind } from 'lisudoku-solver'
 import { isEqual, uniqWith } from 'es-toolkit/compat'
 import { CustomGraphicsItem } from 'src/components/Puzzle/SudokuGridGraphics/CustomGraphics/CustomGraphics'
 import { HintLevel } from 'src/reducers/puzzle'
@@ -6,10 +6,11 @@ import { areaDisplay, cellDisplay, getAreaCells } from '../sudoku'
 import { areaToCustomGraphicsItem, buildCornerMarkGraphicsItem, cellToCustomGraphicsItem } from 'src/components/Puzzle/SudokuGridGraphics/CustomGraphics/utils'
 import { computeInvalidStateReason } from './helpers'
 import { pluralize } from '../misc'
+import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 interface StepLogicBaseContext {
   step: SolutionStep
-  constraints: SudokuConstraints
+  constraints: ResolvedSudokuConstraints
   cellDisplays: string[]
   cellsDisplay: string
   affectedCellsDisplay: string
@@ -31,7 +32,7 @@ interface StepLogic {
   highlights: StepHighlighter
 }
 
-const getUniqueAreasCells = (areas: Area[], constraints: SudokuConstraints): CellPosition[] => (
+const getUniqueAreasCells = (areas: Area[], constraints: ResolvedSudokuConstraints): CellPosition[] => (
   uniqWith(areas.flatMap((area) => getAreaCells(area, constraints)), isEqual)
 )
 
@@ -350,7 +351,7 @@ const stepsLogic: Record<TechniqueKind, StepLogic> = {
   },
 }
 
-const expandContext = (step: SolutionStep, constraints: SudokuConstraints): StepLogicBaseContext => ({
+const expandContext = (step: SolutionStep, constraints: ResolvedSudokuConstraints): StepLogicBaseContext => ({
   step,
   constraints,
   get cellDisplays() {
@@ -373,13 +374,13 @@ const expandContext = (step: SolutionStep, constraints: SudokuConstraints): Step
   },
 })
 
-export const computeStepDescription = (step: SolutionStep, constraints: SudokuConstraints, hintLevel: HintLevel) => (
+export const computeStepDescription = (step: SolutionStep, constraints: ResolvedSudokuConstraints, hintLevel: HintLevel) => (
   stepsLogic[step.techniqueKind].description({
     hintLevel,
     ...expandContext(step, constraints),
   })
 )
 
-export const computeStepHighlights = (step: SolutionStep, constraints: SudokuConstraints) => (
+export const computeStepHighlights = (step: SolutionStep, constraints: ResolvedSudokuConstraints) => (
   stepsLogic[step.techniqueKind].highlights(expandContext(step, constraints))
 )

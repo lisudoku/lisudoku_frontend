@@ -13,7 +13,7 @@ import { Radio } from 'src/design_system/Radio'
 import SudokuGrid from 'src/components/Puzzle/SudokuGrid'
 import Button from 'src/design_system/Button'
 import { PuzzleActions } from './PuzzleActions'
-import { type CellMarks, ConstraintType, type Grid } from 'src/types/sudoku'
+import { type CellMarks, ConstraintType, type Grid, type ResolvedSudokuConstraints } from 'src/types/sudoku'
 import Input from 'src/design_system/Input'
 import Typography from 'src/design_system/Typography'
 import { importPuzzle, useImportParam } from 'src/utils/import'
@@ -22,7 +22,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faUpload, faDownload } from '@fortawesome/free-solid-svg-icons'
 import { SolverType } from 'src/types/wasm'
 import { sendHbAlert } from 'src/components/HoneybadgerProvider'
-import { defaultConstraints, ensureDefaultRegions } from 'src/utils/sudoku'
+import { constraintsWithDefaults } from 'src/utils/sudoku'
 import ImportModal from './ImportModal'
 import ImportImageModal from './ImportImageModal'
 import ConstraintRadio from './ConstraintRadio'
@@ -75,7 +75,7 @@ const PuzzleBuilder = ({ admin }: { admin: boolean }) => {
   const bruteSolver = useSolver(SolverType.Brute)
   const logicalSolver = useSolver(SolverType.Logical)
 
-  const runImport = useCallback(async (url: string): Promise<SudokuConstraints | void> => {
+  const runImport = useCallback(async (url: string): Promise<ResolvedSudokuConstraints | void> => {
     const result = await importPuzzle(url)
     if (result.error !== undefined) {
       await alert(`${result.error}. You can retry importing from an image using the Import Image button.`)
@@ -90,6 +90,7 @@ const PuzzleBuilder = ({ admin }: { admin: boolean }) => {
       }
     } else {
       dispatch(receivedPuzzle(result.constraints!))
+      const constraints = constraintsWithDefaults(result.constraints)
       if (result.warning !== undefined) {
         await alert(`Puzzle imported partially. ${result.warning}`)
         if (!admin) {
@@ -103,10 +104,6 @@ const PuzzleBuilder = ({ admin }: { admin: boolean }) => {
         }
       } else {
         if (!admin) {
-          const constraints = {
-            ...defaultConstraints(result.constraints.gridSize),
-            ...result.constraints,
-          }
           sendHbAlert({
             name: 'Puzzle import success',
             context: {
@@ -117,11 +114,7 @@ const PuzzleBuilder = ({ admin }: { admin: boolean }) => {
           })
         }
       }
-      // TODO: make SudokuConstraints.regions optional?
-      const constraints: SudokuConstraints = {
-        ...result.constraints,
-        regions: result.constraints.regions ?? ensureDefaultRegions(result.constraints.gridSize),
-      }
+
       return constraints
     }
   }, [dispatch, admin])

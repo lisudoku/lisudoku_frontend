@@ -1,7 +1,7 @@
 import { difference, flatten, intersection, last, uniqBy, values as _values, uniqWith, isEqual } from 'es-toolkit/compat'
 import ExternalLink from 'src/components/ExternalLink'
 import { HintLevel } from 'src/reducers/puzzle'
-import { CellMarks, Grid } from 'src/types/sudoku'
+import type { CellMarks, Grid, ResolvedSudokuConstraints } from 'src/types/sudoku'
 import { GRID_STEPS } from './constants'
 import { gridToFixedNumbers } from './sudoku'
 import { DISCORD_INVITE_URL } from 'src/components/AppFooter/DiscordIcon'
@@ -66,7 +66,7 @@ const isRedundantStep = (step: SolutionStep, cellMarks: CellMarks[][]) => {
 
 export const isGridStep = (step: SolutionStep) => GRID_STEPS.includes(step.techniqueKind)
 
-const computeHintText = (steps: SolutionStep[], hintLevel: HintLevel, constraints: SudokuConstraints, isExternal: boolean) => {
+const computeHintText = (steps: SolutionStep[], hintLevel: HintLevel, constraints: ResolvedSudokuConstraints, isExternal: boolean) => {
   const singleIndex = steps.findIndex(isGridStep)
 
   if (singleIndex === -1) {
@@ -129,7 +129,7 @@ const computeHintText = (steps: SolutionStep[], hintLevel: HintLevel, constraint
 
 export const computeHintContent = (
   solution: SudokuLogicalSolveResult | null, hintLevel: HintLevel, cellMarks: CellMarks[][],
-  constraints: SudokuConstraints, isExternal: boolean,
+  constraints: ResolvedSudokuConstraints, isExternal: boolean,
 ) => {
   if (!solution) {
     return [ '', false, false ] as const

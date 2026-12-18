@@ -1,4 +1,4 @@
-import { SudokuConstraints } from 'lisudoku-solver'
+import type { Region, SudokuConstraints } from 'lisudoku-solver'
 
 export type Grid = (number | null)[][]
 
@@ -71,4 +71,14 @@ export interface Puzzle {
   author?: string
   isExternal?: boolean
   externalData?: string
+}
+
+export interface ResolvedPuzzle extends Puzzle {
+  constraints: ResolvedSudokuConstraints
+}
+
+// SudokuConstraints can have undefined `regions` and in ResolvedSudokuConstraints they
+// are populated with defaults in that case
+export interface ResolvedSudokuConstraints extends SudokuConstraints {
+  regions: Region[]
 }

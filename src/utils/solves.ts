@@ -2,18 +2,19 @@ import { useEffect, useMemo, useState } from 'react'
 import { compact, uniq } from 'es-toolkit/compat'
 import { useSelector } from 'src/hooks'
 import { UserSolution } from 'src/types'
-import { Puzzle, SudokuVariant } from 'src/types/sudoku'
+import { type ResolvedSudokuConstraints, SudokuVariant } from 'src/types/sudoku'
 import { SudokuVariantDisplay } from './constants'
 import { fetchUserSolution } from './apiService'
 import { camelCaseKeys } from './json'
 import { detectConstraints } from '../constraints/utils'
 import { constraintDefinitions } from 'src/constraints/definitions'
+import { constraintsWithDefaults } from './sudoku'
 
 export const useSolve = (id: string) => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState()
   const [userSolution, setUserSolution] = useState<UserSolution>()
-  const [puzzleConstraints, setPuzzleConstraints] = useState<Puzzle['constraints']>()
+  const [puzzleConstraints, setPuzzleConstraints] = useState<ResolvedSudokuConstraints>()
   const userToken = useSelector(state => state.userData!.token)
 
   const variantDisplay = useMemo(() => {
@@ -37,7 +38,7 @@ export const useSolve = (id: string) => {
     fetchUserSolution(id, userToken!).then(data => {
       const { userSolution, puzzleConstraints } = camelCaseKeys(data)
       setUserSolution(userSolution)
-      setPuzzleConstraints(puzzleConstraints)
+      setPuzzleConstraints(constraintsWithDefaults(puzzleConstraints))
     }).catch((e) => {
       setError(e.message)
     }).finally(() => {

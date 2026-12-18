@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'src/hooks'
 import SudokuGrid from 'src/components/Puzzle/SudokuGrid'
 import { deletePuzzle } from 'src/reducers/admin'
-import { ExtendedPuzzle } from 'src/types'
+import type { ExtendedResolvedPuzzle } from 'src/types'
 import { apiDeletePuzzle } from 'src/utils/apiService'
 import { getPuzzleRelativeUrl } from 'src/utils/misc'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -12,7 +12,7 @@ import { alert, confirm } from 'src/design_system/ConfirmationDialog'
 import { useSolvedPuzzleIds } from 'src/utils/solves'
 import { PuzzleCardIcons } from 'src/components/PuzzleCardIcons'
 
-const PuzzleCard = ({ puzzle }: { puzzle: ExtendedPuzzle }) => {
+const PuzzleCard = ({ puzzle }: { puzzle: ExtendedResolvedPuzzle }) => {
   const dispatch = useDispatch()
   const userToken = useSelector(state => state.userData.token)
   const solvedPuzzleIds = useSolvedPuzzleIds()
