@@ -222,8 +222,8 @@ export const puzzleSlice = createSlice({
           ))
           state.controls.selectedCells = cellsWithValue
         }
-      } else {
-        state.controls.selectedCells = [ cell ]
+      } else if (!isEqual(state.controls.selectedCells, [cell])) {
+        state.controls.selectedCells = [cell]
       }
     },
     changeSelectedCellValue(state, action) {

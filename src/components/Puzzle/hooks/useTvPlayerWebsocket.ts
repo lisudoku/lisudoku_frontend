@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { throttle } from 'es-toolkit/compat'
+import { useEffect, useMemo } from 'react'
 import { useSelector } from 'src/hooks'
 import { TvMessageType } from 'src/screens/TvPage/hooks'
 import { useWebsocket } from 'src/utils/websocket'
@@ -13,6 +14,10 @@ export const useTvPlayerWebsocket = () => {
 
   const { ready, sendMessage } = useWebsocket('TvChannel', null, { is_player: true }, isExternal)
 
+  const sendMessageThrottled = useMemo(() => throttle(sendMessage, 1_000), [sendMessage])
+
+  useEffect(() => () => sendMessageThrottled.cancel(), [sendMessageThrottled])
+
   useEffect(() => {
     if (!ready || publicId === undefined) {
       return
@@ -21,7 +26,8 @@ export const useTvPlayerWebsocket = () => {
       // Don't show external puzzles on TV
       return
     }
-    sendMessage({
+    // TODO: even better would be to only send deltas
+    sendMessageThrottled({
       type: TvMessageType.PuzzleUpdate,
       data: {
         puzzle_id: publicId,
@@ -31,5 +37,5 @@ export const useTvPlayerWebsocket = () => {
         solved,
       },
     })
-  }, [ready, publicId, sendMessage, grid, cellMarks, selectedCells, solved, isExternal])
+  }, [ready, publicId, sendMessageThrottled, grid, cellMarks, selectedCells, solved, isExternal])
 }
