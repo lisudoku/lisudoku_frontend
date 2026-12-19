@@ -11,17 +11,25 @@ import {
 import { SudokuDifficulty, SudokuVariant } from 'src/types/sudoku'
 import type { ExtendedResolvedPuzzle } from 'src/types'
 import { VariantSelect } from 'src/components/VariantSelect'
+import LoadingSpinner from 'src/design_system/LoadingSpinner'
+import ErrorPage from 'src/components/ErrorPage'
 
 export const PuzzlesPage = () => {
   const [ variant, setVariant ] = useState<SudokuVariant>(SudokuVariant.Classic)
+  const [error, setError] = useState<string>()
   const [ loading, setLoading ] = useState(true)
   const dispatch = useDispatch()
   const puzzles = useSelector(state => state.admin.puzzles)
   const userToken = useSelector(state => state.userData.token)
 
   useEffect(() => {
+    setLoading(true)
+    setError(undefined)
     fetchAllPuzzles(variant, userToken!).then(data => {
       dispatch(responsePuzzles(data.puzzles))
+    }).catch((e) => {
+      setError(e.message)
+    }).finally(() => {
       setLoading(false)
     })
   }, [variant, dispatch, userToken])
@@ -41,16 +49,18 @@ export const PuzzlesPage = () => {
 
   return (
     <div>
+      <div className="p-3 md:max-w-56">
+        <VariantSelect
+          value={variant}
+          onChange={(variant: SudokuVariant) => { setVariant(variant) }}
+        />
+      </div>
       {loading ? (
-        'Loading...'
+        <LoadingSpinner fullPage />
+      ) : error !== undefined ? (
+        <ErrorPage>{error}</ErrorPage>
       ) : (
         <>
-          <div className="p-3 md:max-w-56">
-            <VariantSelect
-              value={variant}
-              onChange={(variant: SudokuVariant) => { setVariant(variant) }}
-            />
-          </div>
           {puzzleGroups.map(([variant, variantGroups]) => (
             <div key={variant}>
               {variantGroups.map(([difficulty, puzzles]) => (
@@ -76,4 +86,3 @@ export const PuzzlesPage = () => {
     </div>
   )
 }
-
