@@ -3,7 +3,7 @@ import { Dialog, DialogBody, DialogFooter, DialogHeader } from 'src/design_syste
 import Button from 'src/design_system/Button'
 import Input from 'src/design_system/Input'
 import Typography from 'src/design_system/Typography'
-import { requestParseSudokuImage } from 'src/utils/apiService/vision'
+import { requestParseSudokuImage, warmupVisionApi } from 'src/utils/apiService/vision'
 import { sendHbAlert } from '../HoneybadgerProvider'
 import type { SudokuConstraints } from 'lisudoku-solver'
 
@@ -19,7 +19,9 @@ const ImportImageModal = ({ open, onClose, onSuccess }: ImportImageModalProps) =
   const [error, setError] = useState<string>()
 
   useEffect(() => {
-    if (!open) {
+    if (open) {
+      warmupVisionApi()
+    } else {
       setError(undefined)
       setIsSubmitting(false)
     }
