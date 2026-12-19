@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Dialog, DialogBody, DialogFooter, DialogHeader } from 'src/design_system/Dialog'
 import Button from 'src/design_system/Button'
 import Input from 'src/design_system/Input'
@@ -18,14 +18,12 @@ const ImportImageModal = ({ open, onClose, onSuccess }: ImportImageModalProps) =
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string>()
 
-  if (open === false) {
-    if (error !== undefined) {
+  useEffect(() => {
+    if (!open) {
       setError(undefined)
-    }
-    if (isSubmitting === true) {
       setIsSubmitting(false)
     }
-  }
+  }, [open])
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
