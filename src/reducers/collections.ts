@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { PuzzleCollection } from 'src/types'
+import { sortBy } from 'es-toolkit/compat'
+import type { PuzzleCollection } from 'src/types'
 
 type CollectionsState = {
   collections?: PuzzleCollection[]
@@ -11,8 +12,8 @@ export const collectionsSlice = createSlice({
     collections: undefined,
   } as CollectionsState,
   reducers: {
-    responsePuzzleCollections(state, action) {
-      state.collections = action.payload
+    responsePuzzleCollections(state, action: { payload: PuzzleCollection[] }) {
+      state.collections = sortBy(action.payload, 'name')
     },
     createdPuzzleCollection(state, action) {
       state.collections!.push(action.payload)
