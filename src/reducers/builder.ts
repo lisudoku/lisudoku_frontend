@@ -152,6 +152,7 @@ export const builderSlice = createSlice({
       state.bruteSolverState = { status: 'ok' }
       state.logicalSolverState = { status: 'ok' }
       state.manualChange = false
+      clearEditorState(state)
     },
     changeSelectedCell(state, action: { payload: { cell: CellPosition | null; ctrl?: boolean; isClick?: boolean } }) {
       const { cell, ctrl, isClick } = action.payload
