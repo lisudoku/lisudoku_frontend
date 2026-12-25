@@ -5,7 +5,7 @@ import { HintLevel } from 'src/reducers/puzzle'
 import { getCellPeers } from 'src/utils/sudoku'
 import type { CustomGraphicsAreaHighlight, CustomGraphicsItem } from '../SudokuGridGraphics/CustomGraphics/CustomGraphics'
 import { cellToCustomGraphicsItem } from '../SudokuGridGraphics/CustomGraphics/utils'
-import { useStepCustomGraphics } from 'src/utils/stepsLogic/hooks'
+import { useStepCustomGraphics } from 'src/utils/steps/hooks'
 
 export const useCustomGraphics = () : CustomGraphicsItem[] => {
   const constraints = useSelector(state => state.puzzle.data?.constraints)

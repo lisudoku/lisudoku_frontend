@@ -8,7 +8,7 @@ import { computeInvalidStateReason } from './helpers'
 import { pluralize } from '../misc'
 import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
-interface StepLogicBaseContext {
+interface StepDefinitionBaseContext {
   step: SolutionStep
   constraints: ResolvedSudokuConstraints
   cellDisplays: string[]
@@ -18,16 +18,16 @@ interface StepLogicBaseContext {
   pairwiseEliminationsDisplay: string
 }
 
-interface StepLogicHighlightsContext extends StepLogicBaseContext {}
+interface StepDefinitionHighlightsContext extends StepDefinitionBaseContext {}
 
-interface StepLogicDescriptionContext extends StepLogicBaseContext {
+interface StepDefinitionDescriptionContext extends StepDefinitionBaseContext {
   hintLevel: HintLevel
 }
 
-type StepExplainer = (ctx: StepLogicDescriptionContext) => string
-type StepHighlighter = (context: StepLogicHighlightsContext) => CustomGraphicsItem[]
+type StepExplainer = (ctx: StepDefinitionDescriptionContext) => string
+type StepHighlighter = (context: StepDefinitionHighlightsContext) => CustomGraphicsItem[]
 
-interface StepLogic {
+interface StepDefinition {
   description: StepExplainer
   highlights: StepHighlighter
 }
@@ -67,7 +67,7 @@ const defaultExplainer: StepExplainer = ({ step: { areas, cells }, constraints, 
   return `${areaMessage}${cellsMessage} to remove ${valuesDisplay} from ${affectedCellsDisplay}`
 }
 
-const stepsLogic: Record<TechniqueKind, StepLogic> = {
+const stepDefinitions: Record<TechniqueKind, StepDefinition> = {
   // 0100000000100000
   HiddenSingle: {
     description: ({ step: { areas, cells }, constraints, hintLevel, valuesDisplay }) => (
@@ -351,7 +351,7 @@ const stepsLogic: Record<TechniqueKind, StepLogic> = {
   },
 }
 
-const expandContext = (step: SolutionStep, constraints: ResolvedSudokuConstraints): StepLogicBaseContext => ({
+const expandContext = (step: SolutionStep, constraints: ResolvedSudokuConstraints): StepDefinitionBaseContext => ({
   step,
   constraints,
   get cellDisplays() {
@@ -375,12 +375,12 @@ const expandContext = (step: SolutionStep, constraints: ResolvedSudokuConstraint
 })
 
 export const computeStepDescription = (step: SolutionStep, constraints: ResolvedSudokuConstraints, hintLevel: HintLevel) => (
-  stepsLogic[step.techniqueKind].description({
+  stepDefinitions[step.techniqueKind].description({
     hintLevel,
     ...expandContext(step, constraints),
   })
 )
 
 export const computeStepHighlights = (step: SolutionStep, constraints: ResolvedSudokuConstraints) => (
-  stepsLogic[step.techniqueKind].highlights(expandContext(step, constraints))
+  stepDefinitions[step.techniqueKind].highlights(expandContext(step, constraints))
 )

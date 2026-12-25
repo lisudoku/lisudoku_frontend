@@ -1,7 +1,7 @@
 import type { SolutionStep } from 'lisudoku-solver'
 import { TechniqueDisplay } from 'src/utils/constants'
 import { HintLevel } from 'src/reducers/puzzle'
-import { computeStepDescription } from 'src/utils/stepsLogic/stepsLogic'
+import { computeStepDescription } from 'src/utils/steps/stepDefinitions'
 import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 export const StepDescription = (

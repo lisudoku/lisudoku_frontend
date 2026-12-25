@@ -5,7 +5,7 @@ import { StepDescription } from './StepDescription'
 import { LogicalSolutionStep } from './LogicalSolutionStep'
 import type { LogicalSolverState } from 'src/reducers/builder'
 import { exhaustiveGuard } from 'src/utils/misc'
-import { computeInvalidStateReason } from 'src/utils/stepsLogic/helpers'
+import { computeInvalidStateReason } from 'src/utils/steps/helpers'
 import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 interface LogicalSolutionsStepsProps {

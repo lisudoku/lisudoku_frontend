@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import type { SolutionStep } from 'lisudoku-solver'
 import { CustomGraphicsItem } from 'src/components/Puzzle/SudokuGridGraphics/CustomGraphics/CustomGraphics'
-import { computeStepHighlights } from './stepsLogic'
+import { computeStepHighlights } from './stepDefinitions'
 import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
 export const useStepCustomGraphics = (

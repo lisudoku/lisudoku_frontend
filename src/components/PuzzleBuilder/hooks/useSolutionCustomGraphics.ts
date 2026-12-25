@@ -6,7 +6,7 @@ import { cellToCustomGraphicsItem } from 'src/components/Puzzle/SudokuGridGraphi
 import type { LogicalSolverState } from 'src/reducers/builder'
 import { ETechniqueDifficulty, TechniqueDifficulty } from 'src/utils/constants'
 import { isGridStep } from 'src/utils/solver'
-import { useStepCustomGraphics } from 'src/utils/stepsLogic/hooks'
+import { useStepCustomGraphics } from 'src/utils/steps/hooks'
 import { getAllCells, getAreaCells } from 'src/utils/sudoku'
 import type { ResolvedSudokuConstraints } from 'src/types/sudoku'
 
