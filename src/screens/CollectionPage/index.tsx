@@ -1,6 +1,8 @@
+import type { AxiosError } from 'axios'
 import { useEffect, useState } from 'react'
 import { fromPairs, sortBy } from 'es-toolkit/compat'
 import { useSelector } from 'src/hooks'
+import ErrorPage from 'src/components/ErrorPage'
 import { PageMeta } from 'src/components/PageMeta'
 import { Link, useParams } from 'react-router-dom'
 import LoadingSpinner from 'src/design_system/LoadingSpinner'
@@ -17,6 +19,7 @@ import { formatTimer } from 'src/utils/sudoku'
 const CollectionPage = () => {
   const { id } = useParams()
   const [ puzzleCollection, setPuzzleCollection ] = useState<PuzzleCollection>()
+  const [ errorCode, setErrorCode ] = useState<number | null>(null)
   const solvedPuzzles = useSelector(
     state => fromPairs(state.userData.solvedPuzzles.map(
       solvedPuzzle => [solvedPuzzle.puzzle.publicId, solvedPuzzle]
@@ -24,11 +27,30 @@ const CollectionPage = () => {
   )
 
   useEffect(() => {
+    let ignore = false
+    setPuzzleCollection(undefined)
+    setErrorCode(null)
+
     fetchPuzzleCollection(id!).then(data => {
-      const puzzleData: PuzzleCollection = camelCaseKeys(data)
-      setPuzzleCollection(puzzleData)
+      if (!ignore) {
+        setPuzzleCollection(camelCaseKeys(data))
+      }
+    }).catch((error: AxiosError) => {
+      if (!ignore) {
+        setErrorCode(error.response?.status ?? 500)
+      }
     })
+
+    return () => { ignore = true }
   }, [id])
+
+  if (errorCode !== null) {
+    return (
+      <ErrorPage>
+        {errorCode === 404 ? 'Collection not found' : undefined}
+      </ErrorPage>
+    )
+  }
 
   if (!puzzleCollection) {
     return <LoadingSpinner fullPage />
