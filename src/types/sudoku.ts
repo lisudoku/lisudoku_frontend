@@ -7,6 +7,7 @@ export interface CellMarks {
   centerMarks?: number[]
 }
 
+// These must match the back-end enum for variants
 export enum SudokuVariant {
   Classic = 'classic',
   Thermo = 'thermo',
@@ -23,6 +24,7 @@ export enum SudokuVariant {
   OddEven = 'oddeven',
   Renban = 'renban',
   Palindrome = 'palindrome',
+  NonConsecutive = 'noncons',
 }
 
 export enum SudokuDifficulty {
@@ -57,6 +59,7 @@ export enum ConstraintType {
   Odd = 'odd',
   Even = 'even',
   TopBottom = 'top_bottom',
+  NonConsecutive = 'non_consecutive',
 }
 
 export interface Puzzle {

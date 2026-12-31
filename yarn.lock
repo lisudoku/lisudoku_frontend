@@ -3469,10 +3469,10 @@ lines-and-columns@^1.1.6:
   resolved "https://registry.npmjs.org/lines-and-columns/-/lines-and-columns-1.2.4.tgz"
   integrity sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==
 
-lisudoku-solver@0.1.44:
-  version "0.1.44"
-  resolved "https://registry.yarnpkg.com/lisudoku-solver/-/lisudoku-solver-0.1.44.tgz#3fbf76a95a961eef0b4b2992e2867f501b120590"
-  integrity sha512-0DTLJ1gR5agEm+S6koKnCEs8uoZdBF2Kc3lRkNCTqZb9Kf/vmEJzm8I0H+vfcGs2skEzXA6zY3o9hMeRjOJBcw==
+lisudoku-solver@0.1.45:
+  version "0.1.45"
+  resolved "https://registry.yarnpkg.com/lisudoku-solver/-/lisudoku-solver-0.1.45.tgz#50840f5cce3b234a395623c8fcaaae1017c8368f"
+  integrity sha512-+m89M0KHVB9iARvW4quNnYigPpmTFvtlRvVG0Pcc0Mu0AOmZw0hA7mWQIHtDmu2/E6Z9DB0ju8Ry5G3GNppv0A==
 
 lodash.debounce@^4.0.8:
   version "4.0.8"
@@ -4550,13 +4550,13 @@ sucrase@^3.32.0:
     pirates "^4.0.1"
     ts-interface-checker "^0.1.9"
 
-sudoku-formats@1.0.12:
-  version "1.0.12"
-  resolved "https://registry.yarnpkg.com/sudoku-formats/-/sudoku-formats-1.0.12.tgz#58f9d4653259f7c8069a803efa0b37061a6b633d"
-  integrity sha512-hrXUUYnFkIEcMS6r1z2uqMVEmApZvwcEwA/QvaNBzZtqbKHZfwJGvb9qpjn7VG/iSHxQOEqY/GjFKTsDbsR2AQ==
+sudoku-formats@1.0.14:
+  version "1.0.14"
+  resolved "https://registry.yarnpkg.com/sudoku-formats/-/sudoku-formats-1.0.14.tgz#2f2ab54bd09692a231f69ae3bafab747245fcb07"
+  integrity sha512-4dNfxXoxRKZ/48xYRWdksNbX0Ntz91TfuQ/z4uUJSrm9myQ6V8rqM1J/ZbxvVC8vmnKwAwirv6+HXSIZdbet2g==
   dependencies:
     es-toolkit "^1.53.2"
-    lisudoku-solver "0.1.44"
+    lisudoku-solver "0.1.45"
     lz-string "^1.5.0"
     pako "^2.1.0"
 

@@ -24,6 +24,7 @@ export const ACTIVE_VARIANTS: SudokuVariant[] = [
   SudokuVariant.Killer,
   SudokuVariant.Renban,
   SudokuVariant.Palindrome,
+  SudokuVariant.NonConsecutive,
   SudokuVariant.Mixed,
 ]
 
@@ -44,6 +45,7 @@ export const SudokuVariantDisplay: Record<SudokuVariant, string> = {
   [SudokuVariant.OddEven]: 'Odd Even',
   [SudokuVariant.Renban]: 'Renban',
   [SudokuVariant.Palindrome]: 'Palindrome',
+  [SudokuVariant.NonConsecutive]: 'Non-Consecutive',
   [SudokuVariant.Mixed]: 'Mixed',
 }
 
@@ -62,6 +64,7 @@ export const SudokuVariantIcon: Record<SudokuVariant, ReactNode> = {
   [SudokuVariant.OddEven]: oddEvenIcon,
   [SudokuVariant.Renban]: constraintDefinitions[ConstraintType.Renban].icon,
   [SudokuVariant.Palindrome]: constraintDefinitions[ConstraintType.Palindrome].icon,
+  [SudokuVariant.NonConsecutive]: constraintDefinitions[ConstraintType.NonConsecutive].icon,
   [SudokuVariant.Mixed]: '❓',
 }
 
@@ -91,12 +94,14 @@ export const TechniqueDisplay: Record<TechniqueKind, string> = {
   ArrowCandidateUpdate: 'Arrow Candidates',
   RenbanCandidateUpdate: 'Renban Candidates',
   PalindromeCandidateUpdate: 'Palindrome Candidates',
+  NonConsecutiveCandidateUpdate: 'Non-Consecutive Candidates',
   ArrowAdvancedCandidateUpdate: 'Arrow Advanced Candidates',
   KropkiAdvancedCandidateUpdate: 'Kropki Dot Chain Advanced Logic',
   Killer45: 'Killer Sum Rule',
   KropkiPairCandidateUpdate: 'Kropki Dot Pair Logic',
   KropkiChainCandidateUpdate: 'Kropki Dot Chain Logic',
   TopBottomCandidateUpdate: 'Top-Bottom Candidates',
+  NonConsecutiveCommonPeerElimination: 'Common Peer Elimination (Non-Consecutive)',
   LockedCandidatePair: 'Locked Candidate Pair',
   NakedPair: 'Naked Pair',
   HiddenPair: 'Hidden Pair',
@@ -133,6 +138,7 @@ export const TechniqueDifficulty: Record<TechniqueKind, ETechniqueDifficulty> = 
   PalindromeValue: ETechniqueDifficulty.Easy,
 
   CandidateInitialization: ETechniqueDifficulty.Medium,
+  NonConsecutiveCandidateUpdate: ETechniqueDifficulty.Medium,
   ThermoCandidateUpdate: ETechniqueDifficulty.Medium,
   KillerCandidateUpdate: ETechniqueDifficulty.Medium,
   ArrowCandidateUpdate: ETechniqueDifficulty.Medium,
@@ -144,6 +150,7 @@ export const TechniqueDifficulty: Record<TechniqueKind, ETechniqueDifficulty> = 
   KropkiChainCandidateUpdate: ETechniqueDifficulty.Medium,
   KropkiAdvancedCandidateUpdate: ETechniqueDifficulty.Medium,
   TopBottomCandidateUpdate: ETechniqueDifficulty.Medium,
+  NonConsecutiveCommonPeerElimination: ETechniqueDifficulty.Medium,
   LockedCandidatePair: ETechniqueDifficulty.Medium,
   NakedPair: ETechniqueDifficulty.Medium,
   HiddenPair: ETechniqueDifficulty.Medium,

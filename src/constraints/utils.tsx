@@ -77,6 +77,7 @@ export interface ConstraintsCheckResult {
 }
 
 // TODO: usually we either want type or just the variant; so maybe expose a function (constraints) => variant?
+// TODO: this should be de-duplicated from sudoku-formats
 export const detectConstraints = (constraints: ResolvedSudokuConstraints | null): ConstraintsCheckResult => {
   if (constraints === null) {
     return {

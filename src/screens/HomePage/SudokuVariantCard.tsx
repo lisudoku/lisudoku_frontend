@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import classNames from 'classnames'
 import { Link } from 'react-router-dom'
 import { SudokuDifficulty, SudokuVariant } from 'src/types/sudoku'
 import { SudokuVariantDisplay } from 'src/utils/constants'
@@ -110,14 +111,21 @@ const variantCardGraphics: Record<SudokuVariant, ReactNode> = {
     </g>
   ),
   [SudokuVariant.Palindrome]: null,
+  [SudokuVariant.NonConsecutive]: null,
 }
 
-const SudokuVariantCard = ({ variant, difficulty }: { variant: SudokuVariant, difficulty: SudokuDifficulty }) => (
+const variantsWithSmallFont: Set<SudokuVariant> = new Set([SudokuVariant.NonConsecutive])
+
+export const SudokuVariantCard = ({ variant, difficulty }: { variant: SudokuVariant, difficulty: SudokuDifficulty }) => (
   <div className="w-full sm:w-[14rem] p-1.5">
     <Link to={`/play/${variant}/${difficulty}`}>
       <div className="relative h-48 border rounded border-secondary cursor-pointer text-3xl bg-tertiary text-primary hover:bg-softhighlight hover:text-secondary hover:shadow-sm hover:shadow-gray-700">
         <div className="w-full h-full flex flex-col items-center justify-center pb-2">
-          <span className="z-20">{SudokuVariantDisplay[variant]}</span>
+          <span
+            className={classNames('z-20', { 'text-2xl': variantsWithSmallFont.has(variant) })}
+          >
+            {SudokuVariantDisplay[variant]}
+          </span>
           <span className="z-20">Sudoku</span>
         </div>
         <svg
@@ -131,5 +139,3 @@ const SudokuVariantCard = ({ variant, difficulty }: { variant: SudokuVariant, di
     </Link>
   </div>
 )
-
-export default SudokuVariantCard

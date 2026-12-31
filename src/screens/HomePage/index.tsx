@@ -1,5 +1,5 @@
 import { useSelector } from 'src/hooks'
-import SudokuVariantCard from './SudokuVariantCard'
+import { SudokuVariantCard } from './SudokuVariantCard'
 import { ACTIVE_VARIANTS } from 'src/utils/constants'
 import ContestsAlert from './ContestsAlert'
 import { PageMeta } from 'src/components/PageMeta'

@@ -18,6 +18,7 @@ import { kropkiNegativeConstraint } from './kropki/kropki_negative'
 import { oddConstraint } from './odd_even/odd'
 import { evenConstraint } from './odd_even/even'
 import { topBottomConstraint } from './top_bottom/top_bottom'
+import { nonConsecutiveConstraint } from './non_consecutive/non_consecutive'
 
 export const constraintDefinitions: Record<ConstraintType, ConstraintDefinition> = {
   [ConstraintType.FixedNumber]: fixedNumberConstraint,
@@ -38,4 +39,5 @@ export const constraintDefinitions: Record<ConstraintType, ConstraintDefinition>
   [ConstraintType.Odd]: oddConstraint,
   [ConstraintType.Even]: evenConstraint,
   [ConstraintType.TopBottom]: topBottomConstraint,
+  [ConstraintType.NonConsecutive]: nonConsecutiveConstraint,
 }
