@@ -1,6 +1,6 @@
 import type { AxiosError } from 'axios'
 import { useEffect, useState } from 'react'
-import { fromPairs, sortBy } from 'es-toolkit/compat'
+import { fromPairs } from 'es-toolkit/compat'
 import { useSelector } from 'src/hooks'
 import ErrorPage from 'src/components/ErrorPage'
 import { PageMeta } from 'src/components/PageMeta'
@@ -84,7 +84,7 @@ const CollectionPage = () => {
           </tr>
         </thead>
         <tbody className="divide-y">
-          {sortBy(puzzleCollection.puzzles, [ 'variant', 'difficulty' ]).map((puzzle, index) => (
+          {puzzleCollection.puzzles.map((puzzle, index) => (
             <tr key={puzzle.id} className="h-8 divide-x">
               <td className="p-2 text-center">{index + 1}</td>
               <td className="p-2">
