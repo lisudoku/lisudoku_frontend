@@ -57,6 +57,7 @@ export const defaultConstraints = (gridSize: number): Required<ResolvedSudokuCon
   secondaryDiagonal: false,
   antiKnight: false,
   antiKing: false,
+  nonConsecutive: false,
   oddCells: [],
   evenCells: [],
   topBottom: false,

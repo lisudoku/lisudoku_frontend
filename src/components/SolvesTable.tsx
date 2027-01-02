@@ -1,5 +1,7 @@
 import classNames from 'classnames'
-import { formatISO9075, isSameDay, parseISO } from 'date-fns/esm'
+import { Fragment, useMemo } from 'react'
+import { format, formatISO9075, parseISO } from 'date-fns/esm'
+import { groupBy, toPairs } from 'es-toolkit/compat'
 import { Link } from 'react-router-dom'
 import Typography from 'src/design_system/Typography'
 import { UserSolution } from 'src/types'
@@ -19,6 +21,15 @@ const SolvesTable = ({ userSolutions, isAdmin }: SolvesTableProps) => {
     </>
   }
 
+  const userSolutionsByDate = useMemo(() => (
+    toPairs(
+      groupBy(
+        userSolutions,
+        userSolution => userSolution.createdAt ? format(parseISO(userSolution.createdAt), 'yyyy-MM-dd') : '',
+      )
+    )
+  ), [userSolutions])
+
   return (
     <table className="mt-4 border border-collapse">
       <thead className="border-b">
@@ -33,34 +44,35 @@ const SolvesTable = ({ userSolutions, isAdmin }: SolvesTableProps) => {
         </tr>
       </thead>
       <tbody className="divide-y">
-        {userSolutions.map((userSolution, index) => (
-          <tr key={userSolution.id ?? index} className={classNames('h-8 divide-x', {
-            '!border-t-4': userSolution.createdAt && index > 0 && userSolutions[index - 1].createdAt && (
-              !isSameDay(parseISO(userSolution.createdAt), parseISO(userSolutions[index - 1].createdAt!))
-            ),
-          })}>
-            {isAdmin && (
-              <td className="p-2 text-center">{userSolution.id ?? '-'}</td>
-            )}
-            <td className="p-2">
-              {userSolution.createdAt ? formatISO9075(parseISO(userSolution.createdAt)) : '-'}
-            </td>
-            <td className="p-2">
-              <Link to={getPuzzleRelativeUrl(userSolution.puzzle.publicId ?? '')} target="_blank">
-                {userSolution.puzzle.variant !== undefined && `${SudokuVariantDisplay[userSolution.puzzle.variant]}`}
-                {' '}
-                {userSolution.puzzle.difficulty !== undefined && `${SudokuDifficultyDisplay[userSolution.puzzle.difficulty]}`}
-              </Link>
-            </td>
-            <td className="p-2">{userSolution.solveTime ? formatTimer(userSolution.solveTime) : '-'}</td>
-            <td className="p-2">
-              {userSolution.id ? (
-                <Link to={`/${isAdmin ? 'admin/solves' : 'mysolves'}/${userSolution.id}`}>
-                  Play replay
-                </Link>
-              ) : '-'}
-            </td>
-          </tr>
+        {userSolutionsByDate.map(([date, dateUserSolutions]) => (
+          <Fragment key={date}>
+            <tr><td colSpan={5} className="text-center">({dateUserSolutions.length}) {date}</td></tr>
+            {dateUserSolutions.map((userSolution, index) => (
+              <tr key={userSolution.id ?? index} className={classNames('h-8 divide-x')}>
+                {isAdmin && (
+                  <td className="p-2 text-center">{userSolution.id ?? '-'}</td>
+                )}
+                <td className="p-2">
+                  {userSolution.createdAt ? formatISO9075(parseISO(userSolution.createdAt)) : '-'}
+                </td>
+                <td className="p-2">
+                  <Link to={getPuzzleRelativeUrl(userSolution.puzzle.publicId ?? '')} target="_blank">
+                    {userSolution.puzzle.variant !== undefined && `${SudokuVariantDisplay[userSolution.puzzle.variant]}`}
+                    {' '}
+                    {userSolution.puzzle.difficulty !== undefined && `${SudokuDifficultyDisplay[userSolution.puzzle.difficulty]}`}
+                  </Link>
+                </td>
+                <td className="p-2">{userSolution.solveTime ? formatTimer(userSolution.solveTime) : '-'}</td>
+                <td className="p-2">
+                  {userSolution.id ? (
+                    <Link to={`/${isAdmin ? 'admin/solves' : 'mysolves'}/${userSolution.id}`}>
+                      Play replay
+                    </Link>
+                  ) : '-'}
+                </td>
+              </tr>
+            ))}
+          </Fragment>
         ))}
       </tbody>
     </table>

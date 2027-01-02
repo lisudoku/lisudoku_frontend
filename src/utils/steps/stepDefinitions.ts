@@ -67,6 +67,17 @@ const defaultExplainer: StepExplainer = ({ step: { areas, cells }, constraints, 
   return `${areaMessage}${cellsMessage} to remove ${valuesDisplay} from ${affectedCellsDisplay}`
 }
 
+const nonConsecutiveOriginalValue = (values: number[], gridSize: number): number => {
+  if (values.length === 2) {
+    return (values[0] + values[1]) / 2
+  }
+  if (values[0] === 2) {
+    return 1
+  }
+  // values[0] === gridSize - 1
+  return gridSize
+}
+
 const stepDefinitions: Record<TechniqueKind, StepDefinition> = {
   // 0100000000100000
   HiddenSingle: {
@@ -130,6 +141,18 @@ const stepDefinitions: Record<TechniqueKind, StepDefinition> = {
     description: defaultExplainer,
     highlights: defaultHighlighter,
   },
+  // N4IgZglgHgpgJgOQK4FsBGMBOBnEAuAbVAAcB7bCAFwlIDt9QBjUgG3wCYAaETUgd3wBGAL7cAbgEMWSGPgAsokuSo16eJqw7deAvO1EhJ02XgBsikGQrU6DEMzZ7t%2FfAGYDRmfgAcFqytt1e00nHhc8BXEpLzx3TiVrVTsHLTDdAFYPaJMAdj9lGzUNRy40%2FHMo43xM%2BMsCpKCU0J18PMqYgE5hAF1uAHNMCDgAZQgALxMO7lo6AGE6bBhGJGoxE0pMGWEgA%3D%3D%3D
+  NonConsecutiveCandidateUpdate: {
+    description: ({ step: { values }, valuesDisplay, affectedCellsDisplay, cellsDisplay }) => (
+      ` to remove ${pluralize(values.length, 'value')} ${valuesDisplay} from ${affectedCellsDisplay} because it ` +
+      `would eliminate all candidates from cell ${cellsDisplay}`
+    ),
+    highlights: ({ step: { cells, affectedCells, values } }) => [
+      ...cells.map(otherCell => cellToCustomGraphicsItem(otherCell, 'red')),
+      ...affectedCells.map(cell => cellToCustomGraphicsItem(cell)),
+      ...cells.map(otherCell => buildCornerMarkGraphicsItem(otherCell, values, 'red')),
+    ],
+  },
   // N4IghgThD2DuDOIBcBtUkawMIFMA2eiqoAxtHsgBwA0ImVAvtaecgOy31KVMsVIA2TnEYBdWiQCWEEnhy4CRNCDL8OdEUjYNRO2gDNJADxwATAHIBXALYAjHBCWgADtHiSALpOgA7ZH2QABmFYIKYQADcwPEscZABGXhBXdy9ffxVWJGCNUKRE2iiYuKQAFiSUz28%2FJADskOQAJnCi2OQAVgq3KvTazP4crgBmFui2wS7U6ozVIIay0eL2SZ6ausHNTsKxkp5mZO60tf653OQBRfGAThWjmaz1LgvtpaQtl0PpvtnueefInbnPQgADmEEkpgAypIAF4lG5AA
   ArrowAdvancedCandidateUpdate: {
     // TODO: "because it would eliminate all candidates from ${cells}"
@@ -185,6 +208,30 @@ const stepDefinitions: Record<TechniqueKind, StepDefinition> = {
       ...getUniqueAreasCells(areas, constraints).map(cell => cellToCustomGraphicsItem(cell, 'area')),
       cellToCustomGraphicsItem(affectedCells[0]),
     ],
+  },
+  // 2 adjacent cells
+  // N4IgZglgHgpgJgOQK4FsBGMBOBnEAuAbVAAcB7bCAFwlIDt9QBjUgG3wA4AaETUgd3wAGAL7cAbgEMWSGPgDMokuSo16eJq3wBGbrwF4ArKJCTpsvAs5KK1OgxDM2eAEy7%2BHY6ZnzhAXW4A5pgQcADKEABe5gCc3LR0AMJ02DCMSNRi5pSYMsJAA
+  // 2 separate cells (9)
+  // N4IgZglgHgpgJgOQK4FsBGMBOBnEAuAbVAAcB7bCAFwlIDt9QBjUgG3wA4AaETUgd3wBGAL7cAbgEMWSGPgCcokuSo16eJqyHdeAvAFZRISdNl4FnJRWp0GIZmzwAmbfw6HjM%2BcIC63AOaYEHAAyhAAXqZy3LR0AMJ02DCMSNRippSYMsJAA
+  // 2 separate cells (1)
+  // N4IgZglgHgpgJgOQK4FsBGMBOBnEAuAbVAAcB7bCAFwlIDt9QBjUgG3wA4AaETUgd3wBGAL7cAbgEMWSGENElyVGvTxNWQ7rwF4ArKJCTpsvCM4KK1OgxDM2eAEyb%2BHfYZlyAutwDmmCHABlCAAvYwBOblo6AGE6bBhGJGoxY0pMGWEgA%3D%3D%3D
+  NonConsecutiveCommonPeerElimination: {
+    description: ({ step: { areas, values }, constraints, valuesDisplay, affectedCellsDisplay, cellsDisplay }) => {
+      const originalValue = nonConsecutiveOriginalValue(values, constraints.gridSize)
+      return (
+        ` to remove ${pluralize(values.length, 'value')} ${valuesDisplay} from ${affectedCellsDisplay} because it ` +
+        `would eliminate ${originalValue} as a candidate from ${areaDisplay(areas[0], constraints)} (cells ${cellsDisplay})`
+      )
+    },
+    highlights: ({ step: { areas, cells, affectedCells, values }, constraints }) => {
+      const originalValue = nonConsecutiveOriginalValue(values, constraints.gridSize)
+      return [
+        ...getUniqueAreasCells(areas, constraints).map(cell => cellToCustomGraphicsItem(cell, 'area')),
+        ...(isEqual(cells, affectedCells) ? [] : cells.map(otherCell => cellToCustomGraphicsItem(otherCell, 'red'))),
+        ...affectedCells.map(cell => cellToCustomGraphicsItem(cell)),
+        ...cells.map(otherCell => buildCornerMarkGraphicsItem(otherCell, [originalValue], 'red')),
+      ]
+    },
   },
   // 400000123000000000000000000000000000
   LockedCandidatePair: {

@@ -3,9 +3,14 @@ import { isEmpty } from 'es-toolkit/compat'
 import ExternalLink from 'src/components/ExternalLink'
 import { TechniqueDisplay } from 'src/utils/constants'
 import { getPuzzleRelativeUrl, pluralize } from 'src/utils/misc'
-import { Technique } from './types'
+import type { TechniqueDescription } from './types'
 import { Card, CardBody } from 'src/design_system/Card'
 import Typography from 'src/design_system/Typography'
+
+interface TechniqueCardProps {
+  technique: TechniqueDescription
+  selected: boolean
+}
 
 const TechniqueCard = ({ technique, selected }: TechniqueCardProps) => {
   const { id, akas, summary, externalResources, practicePuzzleIds } = technique
@@ -64,11 +69,6 @@ const TechniqueCard = ({ technique, selected }: TechniqueCardProps) => {
       </Card>
     </div>
   )
-}
-
-type TechniqueCardProps = {
-  technique: Technique
-  selected: boolean
 }
 
 export default TechniqueCard

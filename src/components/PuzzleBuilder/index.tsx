@@ -59,6 +59,7 @@ export const globalConstraintsOrder = [
   ConstraintType.AntiKing,
   ConstraintType.KropkiNegative,
   ConstraintType.TopBottom,
+  ConstraintType.NonConsecutive,
 ] as const satisfies readonly ConstraintType[]
 
 assertExhaustiveConstraintOrder([...localConstraintsOrder, ...globalConstraintsOrder])

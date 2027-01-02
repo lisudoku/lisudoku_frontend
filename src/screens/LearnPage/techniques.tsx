@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type { TechniqueKind } from 'lisudoku-solver'
 import ExternalLink from 'src/components/ExternalLink'
 import { TechniqueDifficulty, TechniqueDisplay } from 'src/utils/constants'
-import { Technique } from './types'
+import type { TechniqueDescription } from './types'
 
 const HOUSE = <ExternalLink url="https://www.sudopedia.org/wiki/House">house</ExternalLink>
 
@@ -11,8 +11,8 @@ const LinkToTechnique = ({ id }: { id: TechniqueKind }) => (
   <Link to={`/learn#${id}`}>{TechniqueDisplay[id]}</Link>
 )
 
-const TECHNIQUES: Technique[] = [
-  {
+const techniqueDescriptions: Record<TechniqueKind, TechniqueDescription> = {
+  'HiddenSingle': {
     id: 'HiddenSingle',
     akas: [ 'Last Remaining Cell', 'Pinned Digit' ],
     summary: <>
@@ -38,7 +38,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ 'EieojFK9AdYIi-a6rgDc', 'vmZ4ApDalmLPZWeAF46n' ],
   },
-  {
+  'NakedSingle': {
     id: 'NakedSingle',
     akas: [ 'Obvious Single', 'The Last Possible Number', 'Forced Digit', 'Sole Candidate' ],
     summary: 'A cell has only one possible digit, so write it in.',
@@ -62,7 +62,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ 'nF4pF8Orna9Oi-0uPE-0', 'DwbYLJrG7EHbCA0jEzFj' ],
   },
-  {
+  'CandidateInitialization': {
     id: 'CandidateInitialization',
     akas: [ 'Pencil marks', 'Notes' ],
     summary: 'Write all the possible values in each cell.',
@@ -73,7 +73,7 @@ const TECHNIQUES: Technique[] = [
       },
     ],
   },
-  {
+  'HiddenPair': {
     id: 'HiddenPair',
     akas: [ 'Last 2 Remaining Cells' ],
     summary: <>
@@ -100,7 +100,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ 'GxTywFE7fBXPGskVg7D5', 'bHjg-8DIkr4IqljiFeQ5' ],
   },
-  {
+  'NakedPair': {
     id: 'NakedPair',
     akas: [ 'Obvious Pairs' ],
     summary: <>
@@ -127,7 +127,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ '4_zKMu9oIek4v4BYDaYK', '0ia3B_nKWJnnFXm-6Tfg' ],
   },
-  {
+  'LockedCandidatePair': {
     id: 'LockedCandidatePair',
     akas: [ 'Intersection Removal', 'Line-Box Interaction', 'Pointing Pairs', 'Claiming/Box-Line Reduction' ],
     summary: <>
@@ -156,7 +156,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ '9glG1HW6b_anCo2nNKS7', '0km-feHHbCzUtT7cgJI4', '0kncvSKSbAFIUWCWfDF5', 'QwA-W4OAZBU3NF6VnKzX' ],
   },
-  {
+  'HiddenTriple': {
     id: 'HiddenTriple',
     akas: [ 'Last 3 Remaining Cells' ],
     summary: <>
@@ -183,7 +183,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ 'r1fjs-dBjm8ZPXbE7fPg' ],
   },
-  {
+  'NakedTriple': {
     id: 'NakedTriple',
     akas: [ 'Obvious Triples' ],
     summary: <>
@@ -210,7 +210,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ 'tduyFLYnpdgGN1JD-9hE', 'V_uw0INLBbl8erdXXoaz' ],
   },
-  {
+  'LockedCandidateTriple': {
     id: 'LockedCandidateTriple',
     akas: [ 'Intersection Removal', 'Line-Box Interaction', 'Pointing Pairs', 'Claiming/Box-Line Reduction' ],
     summary: <>
@@ -240,7 +240,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ 'o2vQ_rNgcAq55N8S4btx' ],
   },
-  {
+  'CommonPeerElimination': {
     id: 'CommonPeerElimination',
     summary: <>
       Putting digit X in a cell eliminates X as a candidate from another {HOUSE},
@@ -259,7 +259,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ '14FeIMjH-nu0fHvYWBUd', 'A_WvQ-kOkByeH1UeP5Ry', 'st6h2L23wpISdgeQC27a' ],
   },
-  {
+  'XWing': {
     id: 'XWing',
     summary: <>
       Find rows where digit X is a candidate in only two cells. If there is a pair of rows
@@ -288,7 +288,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ 'yIqroHNVqFVQIxvihKYa', 'p2sm-XRlR1M-tNxEfYT1' ],
   },
-  {
+  'XYWing': {
     id: 'XYWing',
     akas: [ 'XY-Wing', 'Bent Triples' ],
     summary: <>
@@ -311,7 +311,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ 'DuujC8eA4PiPKDYTn5hX' ]
   },
-  {
+  'ThermoNakedSingle': {
     id: 'ThermoNakedSingle',
     summary: <>
       Only applies to Thermo puzzles.
@@ -325,7 +325,7 @@ const TECHNIQUES: Technique[] = [
     </>,
     practicePuzzleIds: [ 'QpWV8gGnJ3bDSfVboe6n' ],
   },
-  {
+  'ThermoCandidateUpdate': {
     id: 'ThermoCandidateUpdate',
     summary: <>
       Only applies to Thermo puzzles.
@@ -337,7 +337,7 @@ const TECHNIQUES: Technique[] = [
     </>,
     practicePuzzleIds: [ 'ZiKD2zQKk97LamntZ32w' ],
   },
-  {
+  'PalindromeValue': {
     id: 'PalindromeValue',
     summary: <>
       Only applies to Palindrome puzzles.
@@ -347,7 +347,7 @@ const TECHNIQUES: Technique[] = [
     </>,
     practicePuzzleIds: [],
   },
-  {
+  'PalindromeCandidateUpdate': {
     id: 'PalindromeCandidateUpdate',
     summary: <>
       Only applies to Palindrome puzzles.
@@ -357,7 +357,7 @@ const TECHNIQUES: Technique[] = [
     </>,
     practicePuzzleIds: [],
   },
-  {
+  'KropkiPairCandidateUpdate': {
     id: 'KropkiPairCandidateUpdate',
     summary: <>
       Only applies to Kropki puzzles.
@@ -367,7 +367,7 @@ const TECHNIQUES: Technique[] = [
     </>,
     practicePuzzleIds: [ 'LlBlSN4rx4NZ1mfruv4n' ],
   },
-  {
+  'KropkiChainCandidateUpdate': {
     id: 'KropkiChainCandidateUpdate',
     summary: <>
       Only applies to Kropki puzzles.
@@ -377,7 +377,7 @@ const TECHNIQUES: Technique[] = [
     </>,
     practicePuzzleIds: [ 'rGhrOQVXJS7LiV4VpRm2' ],
   },
-  {
+  'KropkiAdvancedCandidateUpdate': {
     id: 'KropkiAdvancedCandidateUpdate',
     summary: <>
       Only applies to Kropki puzzles.
@@ -388,7 +388,7 @@ const TECHNIQUES: Technique[] = [
     </>,
     practicePuzzleIds: [ 'F2mvNvtEFlNrEkGK-5fG', '4rWU4qvNQNH02XsKFrPY' ],
   },
-  {
+  'KropkiCommonPeerElimination': {
     id: 'KropkiCommonPeerElimination',
     summary: <>
       Only applies to Kropki puzzles.
@@ -398,7 +398,7 @@ const TECHNIQUES: Technique[] = [
       If all chain combinations eliminate X from cell Y then eliminate it.
     </>,
   },
-  {
+  'KillerCandidateUpdate': {
     id: 'KillerCandidateUpdate',
     akas: [ 'Sum Elimination' ],
     summary: <>
@@ -415,7 +415,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ '76ilIbjv_xxEEoeI6p1l' ],
   },
-  {
+  'Killer45': {
     id: 'Killer45',
     akas: [ 'Rule of 45' ],
     summary: <>
@@ -436,7 +436,7 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ 'rkwWa3AEg_lMValqbdDp' ],
   },
-  {
+  'ArrowCandidateUpdate': {
     id: 'ArrowCandidateUpdate',
     summary: <>
       Only applies to Arrow puzzles.
@@ -445,7 +445,7 @@ const TECHNIQUES: Technique[] = [
       Remove all candidate digits that do not appear in any combination.
     </>,
   },
-  {
+  'ArrowAdvancedCandidateUpdate': {
     id: 'ArrowAdvancedCandidateUpdate',
     summary: <>
       Only applies to Arrow puzzles.
@@ -455,7 +455,7 @@ const TECHNIQUES: Technique[] = [
       If one arrow combination eliminates all candidates from a cell, remove the combination as a candidate.
     </>,
   },
-  {
+  'ArrowCommonPeerElimination': {
     id: 'ArrowCommonPeerElimination',
     summary: <>
       Only applies to Arrow puzzles.
@@ -465,7 +465,7 @@ const TECHNIQUES: Technique[] = [
       If all arrow combinations eliminate X from cell Y then eliminate it.
     </>,
   },
-  {
+  'RenbanCandidateUpdate': {
     id: 'RenbanCandidateUpdate',
     summary: <>
       Only applies to Renban puzzles.
@@ -474,7 +474,7 @@ const TECHNIQUES: Technique[] = [
       Remove all candidate digits that do not appear in any combination.
     </>,
   },
-  {
+  'TurbotFish': {
     id: 'TurbotFish',
     summary: <>
       For a digit X there are 2 strong links (A-B, C-D) and one of their ends see each other
@@ -497,14 +497,14 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ '_Zm0aj0rpHD8tCYTCdZU' ],
   },
-  {
+  'TopBottomCandidateUpdate': {
     id: 'TopBottomCandidateUpdate',
     summary: <>
       For each row X we track the cells with candidate X where the sequence 1 to X can arrive on.
       For the decreasing sequence on row X we track digit 10-X.
     </>,
   },
-  {
+  'EmptyRectangle': {
     id: 'EmptyRectangle',
     summary: <>
       In a box, each of digit X's candidate cells are either on row R or column C.
@@ -527,7 +527,7 @@ const TECHNIQUES: Technique[] = [
       },
     ],
   },
-  {
+  'AdhocNakedSet': {
     id: 'AdhocNakedSet',
     akas: [ 'Unorthodox naked pairs/triples' ],
     summary: <>
@@ -539,7 +539,7 @@ const TECHNIQUES: Technique[] = [
     </>,
     practicePuzzleIds: [ 'X2vLSy6lGcGaNTVlQ9iY' ],
   },
-  {
+  'NishioForcingChain': {
     id: 'NishioForcingChain',
     summary: <>
       Remove candidate X from a cell because putting digit X in it leads to an invalid grid state.
@@ -552,8 +552,27 @@ const TECHNIQUES: Technique[] = [
     ],
     practicePuzzleIds: [ 'hRl0nFcYe74qFRR4lvW4' ],
   },
-]
+  'NonConsecutiveCandidateUpdate': {
+    id: 'NonConsecutiveCandidateUpdate',
+    summary: <>
+      Only applies to Non-Consecutive puzzles.
+      <br/>
+      A cell with only candidates X and X+1 can't be adjacent to cells with either X or X+1.
+      <br/>
+      A cell with only candidates X, X+1 and X+2 can't be adjacent to cells with value X+1.
+    </>,
+  },
+  'NonConsecutiveCommonPeerElimination': {
+    id: 'NonConsecutiveCommonPeerElimination',
+    summary: <>
+      Only applies to Non-Consecutive puzzles.
+      <br/>
+      If all of X's candidate cells within a region are covered by a cell (through adjacency) then
+      that cell cannot contain X-1 or X+1.
+    </>,
+  },
+}
 
-export const TECHNIQUES_BY_DIFFICULTY = groupBy(
-  TECHNIQUES, technique => TechniqueDifficulty[technique.id]
+export const techniqueDescriptionsByDifficulty = groupBy(
+  techniqueDescriptions, technique => TechniqueDifficulty[technique.id]
 )

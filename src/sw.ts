@@ -237,6 +237,31 @@ registerRoute(
   new NetworkOnly(),
 )
 
+const isValidAssetResponse = (response: Response) => (
+  response.type === 'opaque' || (
+    response.ok &&
+    // Reject SPA fallback HTML served for missing assets
+    !(response.headers.get('Content-Type') ?? '').toLowerCase().startsWith('text/html')
+  )
+)
+
+const assetStrategy = new StaleWhileRevalidate({
+  plugins: [
+    {
+      cacheWillUpdate: async ({ response }) => isValidAssetResponse(response) ? response : null,
+    },
+  ],
+})
+
+const handleAssetRequest = async (options: RouteHandlerCallbackOptions) => {
+  const response = await assetStrategy.handle(options)
+  if (!isValidAssetResponse(response)) {
+    console.warn('Ignoring invalid asset response', options.url.href, response.status, response.headers.get('Content-Type'))
+    return Response.error()
+  }
+  return response
+}
+
 // Redirect everything else to /
 if (import.meta.env.PROD) {
   registerRoute(
@@ -255,7 +280,7 @@ if (import.meta.env.PROD) {
 // This helps avoid situations like having old index.html but only new asset files
 registerRoute(
   ({ url }) => !isViteDevRequest(url) && isResource(url),
-  new StaleWhileRevalidate(),
+  handleAssetRequest,
 )
 
 // Catch-all GET handler
