@@ -27,21 +27,14 @@ const CollectionPage = () => {
   )
 
   useEffect(() => {
-    let ignore = false
     setPuzzleCollection(undefined)
     setErrorCode(null)
 
     fetchPuzzleCollection(id!).then(data => {
-      if (!ignore) {
-        setPuzzleCollection(camelCaseKeys(data))
-      }
+      setPuzzleCollection(camelCaseKeys(data))
     }).catch((error: AxiosError) => {
-      if (!ignore) {
-        setErrorCode(error.response?.status ?? 500)
-      }
+      setErrorCode(error.response?.status ?? 500)
     })
-
-    return () => { ignore = true }
   }, [id])
 
   if (errorCode !== null) {
